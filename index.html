@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CADIT Resource Hub</title>
+<meta name="description" content="One place to find CADIT and partner resources: Ansys, ToffeeX, GT and more.">
+<meta name="application-name" content="CADIT Resource Hub">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CADIT Resource Hub">
+<meta property="og:title" content="CADIT Resource Hub">
+<meta property="og:description" content="One place to find CADIT and partner resources: Ansys, ToffeeX, GT and more.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CADIT Resource Hub">
+<script>
+// Sign-in gate: show the hub only after a work email has been entered on this browser (remembered until Sign out)
+try { var u = localStorage.getItem("hubUser"); if (u && /^[a-z0-9._%+'-]+@cadit\.com$/i.test(u)) document.documentElement.classList.add("signed-in"); } catch (e) {}
+</script>
 <style>
 :root {
   --ink: #163247;
@@ -37,6 +49,98 @@
 
 /* Global */
 * { box-sizing: border-box; }
+
+/* Sign-in screen */
+html:not(.signed-in) body > header.top,
+html:not(.signed-in) body > main,
+html:not(.signed-in) body > footer { display: none; }
+html.signed-in #signin { display: none; }
+#signin {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: linear-gradient(135deg, var(--navy), var(--navy2));
+}
+.signin-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--sky);
+  border-radius: 10px;
+  padding: 28px 24px 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+.signin-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.signin-brand .logo { border: 1px solid var(--line); }
+.signin-brand strong { font-size: 1.15rem; color: var(--ink); }
+.signin-card h2 { margin: 0 0 4px; font-size: 1.35rem; }
+.signin-card .hint { margin: 0 0 20px; color: var(--muted); font-size: 0.95rem; }
+.signin-card label.field { display: block; font-weight: 600; font-size: 0.9rem; margin: 16px 0 6px; }
+.signin-card input[type="email"] {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.signin-card input[type="email"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.signin-card input[aria-invalid="true"] { border-color: #dc2626; }
+.signin-error { min-height: 1.4em; margin: 6px 0 10px; color: #dc2626; font-size: 0.88rem; }
+.signin-stay { display: flex; align-items: center; gap: 8px; margin: 0 0 18px; font-size: 0.92rem; color: var(--ink); cursor: pointer; }
+.signin-stay input { width: 16px; height: 16px; accent-color: var(--accent); }
+.signin-card button {
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+}
+.signin-card button:hover { filter: brightness(1.08); }
+/* Admin usage view */
+#admin { width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); box-shadow: 0 16px 50px rgba(0, 0, 0, 0.3); }
+#admin::backdrop { background: rgba(8, 20, 32, 0.55); }
+.admin-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.admin-head h2 { margin: 0; font-size: 1.15rem; }
+.admin-head .actions { display: flex; gap: 8px; }
+.admin-body { padding: 16px 20px 20px; overflow: auto; max-height: calc(100vh - 140px); }
+.admin-btn { font: inherit; font-size: 0.88rem; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.admin-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+.admin-btn:hover { border-color: var(--accent); }
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.admin-stat { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.admin-stat b { display: block; font-size: 1.6rem; line-height: 1.2; }
+.admin-stat span { color: var(--muted); font-size: 0.85rem; }
+.admin-body h3 { font-size: 1rem; margin: 18px 0 8px; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.admin-table th, .admin-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.admin-table th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.admin-table td.num, .admin-table th.num { text-align: right; }
+.admin-scroll { overflow-x: auto; }
+.admin-note { color: var(--muted); font-size: 0.85rem; margin: 10px 0 0; }
+.admin-error { color: #dc2626; font-size: 0.9rem; min-height: 1.3em; margin: 8px 0 0; }
+.admin-key label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+.admin-key input { width: 100%; max-width: 320px; font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); margin-right: 8px; }
+.admin-key form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Profile menu (top right) */
+.profile { position: relative; flex: none; }
+.profile-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.12); color: #ffffff; cursor: pointer; padding: 0; }
+.profile-btn:hover, .profile-btn[aria-expanded="true"] { background: rgba(255, 255, 255, 0.22); border-color: #ffffff; }
+.profile-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.profile-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 240px; max-width: calc(100vw - 32px); background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); padding: 6px; }
+.profile-email { margin: 0; padding: 10px 12px; font-size: 0.9rem; font-weight: 600; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.profile-menu button { display: block; width: 100%; text-align: left; font: inherit; font-size: 0.92rem; color: var(--ink); background: none; border: 0; border-radius: 6px; padding: 10px 12px; margin-top: 4px; cursor: pointer; }
+.profile-menu button[hidden] { display: none; }
+.profile-menu button:hover, .profile-menu button:focus-visible { background: var(--accent-soft); color: var(--accent); outline: none; }
+@media (prefers-color-scheme: dark) { .signin-error { color: #f87171; } .signin-card input[aria-invalid="true"] { border-color: #f87171; } }
 
 body {
   margin: 0;
@@ -86,7 +190,12 @@ body {
 
 /* Search (with icon) */
 .search { position: relative; display: block; }
-.top .search { flex: 1 1 320px; max-width: 520px; }
+.top .search { flex: 1 1 320px; max-width: 520px; margin-left: auto; }
+@media (max-width: 640px) {
+  .brand { order: 1; flex: 1; }
+  .profile { order: 2; }
+  .top .search { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
+}
 
 .search-icon {
   position: absolute;
@@ -178,6 +287,15 @@ main { padding-top: 28px; padding-bottom: 40px; outline: 0; }
 .group h3 a.all { color: var(--ink); text-decoration: underline; text-decoration-color: var(--sky); text-underline-offset: 3px; }
 .group h3 a.all:hover { color: var(--accent); }
 .group .desc { display: block; color: var(--muted); font-size: 0.88rem; }
+/* Internal / External split inside an industry card */
+.group h4.acc { margin: 12px 0 2px; font: 600 0.72rem ui-monospace, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.group h4.acc::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--muted); vertical-align: 1px; }
+.group h4.acc-external { color: var(--accent); }
+.group h4.acc-external::before { background: var(--accent); }
+.group > h3 + h4.acc, .group > .note + h4.acc { margin-top: 4px; }
+/* Presale / Postsale bands inside a section */
+.part { margin: 28px 0 12px; font-size: 1.05rem; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+.secbody > .part:first-child, .secbody > .intro + .part { margin-top: 12px; }
 
 .todo {
   display: inline-block;
@@ -385,6 +503,16 @@ a.card:hover { border-color: var(--sky); }
 </style>
 </head>
 <body>
+<section id="signin" aria-labelledby="signin-title">
+  <form class="signin-card" id="signin-form" novalidate>
+    <div class="signin-brand"><img class="logo" id="signin-logo" alt="CADIT"><strong>Resource Hub</strong></div>
+    <h2 id="signin-title">Sign in</h2>
+    <label class="field" for="signin-email">Work email</label>
+    <input id="signin-email" type="email" autocomplete="email" inputmode="email" aria-describedby="signin-error" required>
+    <p class="signin-error" id="signin-error" role="alert"></p>
+    <button type="submit">Continue</button>
+  </form>
+</section>
 <header class="top">
   <div class="wrap">
     <div class="brandrow">
@@ -398,14 +526,202 @@ a.card:hover { border-color: var(--sky); }
         <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <input id="q" type="search" placeholder="Search all resources, e.g. portal, learning, case study">
       </label>
+      <div class="profile" id="profile">
+        <button class="profile-btn" id="profile-btn" type="button" aria-label="Profile" aria-haspopup="true" aria-expanded="false" aria-controls="profile-menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="profile-menu" id="profile-menu" hidden>
+          <p class="profile-email" id="profile-email"></p>
+          <button type="button" id="admin-open" hidden>Usage (admin)</button>
+          <button type="button" id="logout">Log out</button>
+        </div>
+      </div>
     </div>
     <p class="sub">CADIT and its partner resources.</p>
   </div>
   <nav class="wrap" aria-label="Sections"><div id="tabs" role="tablist"></div></nav>
 </header>
 <main class="wrap" id="content" tabindex="-1"></main>
+<dialog id="admin" aria-labelledby="admin-title">
+  <div class="admin-head">
+    <h2 id="admin-title">Hub usage</h2>
+    <div class="actions">
+      <button type="button" class="admin-btn" id="admin-refresh">Refresh</button>
+      <button type="button" class="admin-btn" id="admin-close">Close</button>
+    </div>
+  </div>
+  <div class="admin-body" id="admin-body"></div>
+</dialog>
 <footer class="wrap foot">Only approved, non-sensitive resources are published here.</footer>
 <script>
+// ---------------- SIGN-IN ----------------
+// Visit log: paste the web app URL of your Google Apps Script here (see setup notes). Empty = no logging.
+const LOG_URL = "https://script.google.com/macros/s/AKfycbyP0QPIJOImwV9_SjCZYWfcYVYpBBePt4VpWuuRo8Gz2_siAFGQRzfTysjurDE6h4Ut/exec";
+(function () {
+  const ALLOWED = /^[a-z0-9._%+'-]+@cadit\.com$/i;   // only work emails are accepted
+  const root = document.documentElement;
+  const form = document.getElementById("signin-form");
+  const email = document.getElementById("signin-email");
+  const err = document.getElementById("signin-error");
+  const btn = document.getElementById("profile-btn");
+  const menu = document.getElementById("profile-menu");
+  const who = document.getElementById("profile-email");
+  const headerLogo = document.querySelector(".top .logo");
+  const signinLogo = document.getElementById("signin-logo");
+  if (headerLogo && signinLogo) signinLogo.src = headerLogo.src;
+
+  function stored() {
+    try { const u = localStorage.getItem("hubUser"); return u && ALLOWED.test(u) ? u : null; } catch (e) { return null; }
+  }
+  // Sends one row to the private log: who, what (sign-in / open) and when
+  function logVisit(addr, event) {
+    if (!LOG_URL) return;
+    try {
+      fetch(LOG_URL, { method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ email: addr, event: event, time: new Date().toISOString(), browser: navigator.userAgent }) });
+    } catch (e) {}
+  }
+  function logOpenOnce(addr) {   // one "open" per browser tab, not per click
+    try { if (sessionStorage.getItem("hubOpenLogged") === addr) return; sessionStorage.setItem("hubOpenLogged", addr); } catch (e) {}
+    logVisit(addr, "open");
+  }
+  function setMenu(open) {
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function signedIn(addr) {
+    root.classList.add("signed-in");
+    who.textContent = addr;
+    btn.title = addr;
+  }
+
+  btn.addEventListener("click", e => { e.stopPropagation(); setMenu(menu.hidden); });
+  document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { setMenu(false); btn.focus(); } });
+  document.getElementById("logout").addEventListener("click", () => {
+    try { localStorage.removeItem("hubUser"); sessionStorage.removeItem("hubUser"); sessionStorage.removeItem("hubOpenLogged"); } catch (e) {}
+    setMenu(false);
+    root.classList.remove("signed-in");
+    email.value = "";
+    email.focus();
+  });
+
+  const current = stored();
+  if (current) { signedIn(current); logOpenOnce(current); }
+  else setTimeout(() => email.focus(), 0);
+
+  email.addEventListener("input", () => { err.textContent = ""; email.removeAttribute("aria-invalid"); });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const addr = email.value.trim().toLowerCase();
+    if (!addr) { err.textContent = "Please enter your work email."; email.setAttribute("aria-invalid", "true"); email.focus(); return; }
+    if (!ALLOWED.test(addr)) { err.textContent = "This email can't be used to sign in. Please use your work email."; email.setAttribute("aria-invalid", "true"); email.focus(); return; }
+    // Stays signed in on this browser until "Log out"
+    try { localStorage.setItem("hubUser", addr); sessionStorage.removeItem("hubUser"); } catch (e) {}
+    signedIn(addr);
+    logVisit(addr, "sign-in");
+    try { sessionStorage.setItem("hubOpenLogged", addr); } catch (e) {}
+    window.scrollTo(0, 0);
+  });
+})();
+
+// ---------------- ADMIN USAGE VIEW (only for ADMINS, reads the visit log with your passphrase) ----------------
+const ADMINS = ["varshitha@cadit.com"];
+(function () {
+  const openBtn = document.getElementById("admin-open");
+  const dlg = document.getElementById("admin");
+  const body = document.getElementById("admin-body");
+  const user = () => { try { return localStorage.getItem("hubUser") || ""; } catch (e) { return ""; } };
+  const getKey = () => { try { return localStorage.getItem("hubAdminKey") || ""; } catch (e) { return ""; } };
+  const setKey = k => { try { k ? localStorage.setItem("hubAdminKey", k) : localStorage.removeItem("hubAdminKey"); } catch (e) {} };
+  const isAdmin = () => ADMINS.includes(user().toLowerCase());
+  const fmt = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); };
+  const ago = iso => { const d = new Date(iso); if (isNaN(d)) return ""; const m = Math.round((Date.now() - d) / 60000);
+    return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
+  const h = (tag, attrs, text) => { const el = document.createElement(tag); Object.assign(el, attrs || {}); if (text != null) el.textContent = text; return el; };
+
+  function refreshMenu() { openBtn.hidden = !isAdmin(); }
+  refreshMenu();
+  new MutationObserver(refreshMenu).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+  function askKey(msg) {
+    body.innerHTML = "";
+    const wrap = h("div", { className: "admin-key" });
+    const form = h("form");
+    const lab = h("label", { htmlFor: "admin-key" }, "Admin passphrase");
+    const inp = h("input", { id: "admin-key", type: "password", autocomplete: "current-password" });
+    const go = h("button", { type: "submit", className: "admin-btn primary" }, "Show usage");
+    const err = h("p", { className: "admin-error", role: "alert" }, msg || "");
+    form.append(inp, go);
+    form.addEventListener("submit", e => { e.preventDefault(); if (inp.value.trim()) { setKey(inp.value.trim()); load(); } });
+    wrap.append(lab, form, err);
+    body.append(wrap);
+    setTimeout(() => inp.focus(), 0);
+  }
+
+  function render(d) {
+    body.innerHTML = "";
+    const users = (d.users || []).slice().sort((a, b) => new Date(b.last) - new Date(a.last));
+    const week = Date.now() - 7 * 864e5;
+    const active = users.filter(u => new Date(u.last) >= week).length;
+    const stats = h("div", { className: "admin-stats" });
+    [[users.length, "people have signed in"], [active, "opened in the last 7 days"], [d.totalVisits || 0, "visits in total"]]
+      .forEach(([n, t]) => { const c = h("div", { className: "admin-stat" }); c.append(h("b", null, String(n)), h("span", null, t)); stats.append(c); });
+    body.append(stats);
+
+    body.append(h("h3", null, "People"));
+    if (!users.length) body.append(h("p", { className: "admin-note" }, "No sign-ins yet."));
+    else {
+      const sc = h("div", { className: "admin-scroll" }); const t = h("table", { className: "admin-table" });
+      t.innerHTML = '<thead><tr><th>Email</th><th>Last opened</th><th>First sign-in</th><th class="num">Times opened</th></tr></thead>';
+      const tb = h("tbody");
+      users.forEach(u => { const tr = h("tr");
+        tr.append(h("td", null, u.email), h("td", { title: fmt(u.last) }, ago(u.last)), h("td", null, fmt(u.first)), h("td", { className: "num" }, String(u.opens)));
+        tb.append(tr); });
+      t.append(tb); sc.append(t); body.append(sc);
+    }
+
+    const recent = d.recent || [];
+    if (recent.length) {
+      body.append(h("h3", null, "Latest activity"));
+      const sc = h("div", { className: "admin-scroll" }); const t = h("table", { className: "admin-table" });
+      t.innerHTML = "<thead><tr><th>When</th><th>Email</th><th>Event</th></tr></thead>";
+      const tb = h("tbody");
+      recent.slice(0, 20).forEach(v => { const tr = h("tr"); tr.append(h("td", { title: fmt(v.time) }, ago(v.time)), h("td", null, v.email), h("td", null, v.event === "sign-in" ? "Signed in" : "Opened")); tb.append(tr); });
+      t.append(tb); sc.append(t); body.append(sc);
+    }
+    const note = h("p", { className: "admin-note" }, "Updated " + fmt(d.updated) + ". ");
+    const forget = h("button", { type: "button", className: "admin-btn" }, "Forget passphrase on this browser");
+    forget.addEventListener("click", () => { setKey(""); askKey(); });
+    body.append(note, forget);
+  }
+
+  async function load() {
+    if (!LOG_URL) { body.innerHTML = ""; body.append(h("p", { className: "admin-note" }, "The visit log isn't connected yet. Add the web app URL to LOG_URL in this page.")); return; }
+    const key = getKey();
+    if (!key) return askKey();
+    body.innerHTML = ""; body.append(h("p", { className: "admin-note" }, "Loading…"));
+    try {
+      const res = await fetch(LOG_URL + "?key=" + encodeURIComponent(key));
+      const d = await res.json();
+      if (d.error) { setKey(""); return askKey("That passphrase didn't work. Try again."); }
+      render(d);
+    } catch (e) {
+      body.innerHTML = ""; body.append(h("p", { className: "admin-error" }, "Couldn't load usage right now. Check your connection and press Refresh."));
+    }
+  }
+
+  openBtn.addEventListener("click", () => {
+    document.getElementById("profile-menu").hidden = true;
+    document.getElementById("profile-btn").setAttribute("aria-expanded", "false");
+    if (!isAdmin()) return;
+    dlg.showModal(); load();
+  });
+  document.getElementById("admin-refresh").addEventListener("click", load);
+  document.getElementById("admin-close").addEventListener("click", () => dlg.close());
+})();
+
 const ANSYS = {
   portal:        "https://synopsyspartners.sharepoint.com/sites/ANSYSChannelPartnerPortal",   // Ansys Channel Partner Portal (main landing page)
   learningHub:   "https://learninghub.ansys.com/learn/signin",  // Ansys Learning Hub (ALH)
@@ -432,7 +748,7 @@ const HUB = [
   {
     id: "cadit", name: "CADIT",
     home: { title: "Open cadit.com", url: "https://www.cadit.com/" },
-    intro: "Resources that belong to CADIT. Website links come from www.cadit.com; documents are linked from SharePoint.",
+    intro: "Resources that belong to CADIT. Website links come from www.cadit.com; documents are linked from Vault and SharePoint.",
       featured: {
     title: "Frequently Used Resources",
     items: [
@@ -465,7 +781,9 @@ const HUB = [
               { title: "NodeLinx Energy Monitoring", url: "https://www.cadit.com/solutions/nodelinx-energy-monitoring" },
               { title: "NodeLinx Equipment Performance Monitoring", url: "https://www.cadit.com/solutions/nodelinx-equipment-performance-monitoring" },
               { title: "NodeLinx Integrated Data Center Management", url: "https://www.cadit.com/solutions/nodelinx-integrated-data-center-management" },
-              { title: "EdgeLinx Telematics Management Suite", url: "https://www.cadit.com/telematics" }
+              { title: "EdgeLinx Telematics Management Suite", url: "https://www.cadit.com/telematics" },
+              // CADIT Vault: Internal > Global > Sales Materials
+              { title: "NodeLinx GTM Packages (Sales & Presales Materials)", url: "https://vault.caditglobal.com/sharing/tcn5ecuik", desc: "IDCM (Integrated Data Centre Management), Equipment Performance Monitoring (EPM) and Energy Monitoring (EM): product benefits, brochures, application screens, case studies, EPM architecture & VM specifications" }
             ] },
           { title: "CAE", url: "https://www.cadit.com/solutions/computer-aided-engineering", desc: "Ansys engineering simulation" },
           { title: "PLM", url: "https://www.caditaus.com.au/supporting-technologies/windchill/", desc: "PTC Windchill (CADIT Australia)" },
@@ -482,10 +800,14 @@ const HUB = [
         items: [
           { title: "MY Training Catalog 2026", url: "https://caditglobalcom-my.sharepoint.com/:b:/r/personal/haja_johana_cadit_com/Documents/CADIT%20Marketing/Marketing%20Materials/CADIT%20MY/MY%20Training%20Catalog%20All%202026.pdf?d=w576a2125a93845149261a231f9781b9f&csf=1&web=1&e=crlgiZ" }
         ] },
-      { name: "Brochures",
+      { name: "Marketing",
         items: [
-          { title: "CADIT Company Brochure (Half Fold, PDF)", url: "https://caditglobalcom-my.sharepoint.com/:b:/r/personal/haja_johana_cadit_com/Documents/CADIT%20Marketing/Marketing%20Materials/CADIT%20TH/Half%20Fold%20Brochure.pdf?d=wb0d9ff8910344c34a5a5eff721d66fe8&csf=1&web=1&e=5KioVc" },
-          { title: "CADIT Company Brochure (Trifold, PDF)", url: "https://caditglobalcom-my.sharepoint.com/:b:/r/personal/haja_johana_cadit_com/Documents/CADIT%20Marketing/Marketing%20Materials/CADIT%20TH/Trifold%20brochure.pdf?d=w23e16a1ffdc44a279624aa86e95857ad&csf=1&web=1&e=YUGbg0" }
+          // CADIT Vault: Marketing > Internal Marketing (replaces the SharePoint brochure links)
+          { title: "Internal Marketing", url: "https://vault.caditglobal.com/sharing/d9i4UpCN5", desc: "Pre & post-event templates (post-event report, event request form, email request, budget template); Global (CAD-IT Brochures 2024 Trifold, CADIT 2026 banners); CADIT TH (event banners); CADIT SG (event materials: half fold and trifold brochures, flyers, banners, posters, monday x CADIT flyer; Enterprise Telematics: stock images, logo, Google Ad campaign assets, EdgeLinx Telematics brochure, CADIT company and customer profiles); CADIT MY; CADIT ID (Ansys Multiphysics BRIN event, banners)" },
+          // CADIT Vault: Internal > Global > Brand Assets
+          { title: "CADIT Brand Assets", url: "https://vault.caditglobal.com/sharing/7i1CMjINn", desc: "CADIT logos (colour, white, horizontal and vertical channel partner) as PNG, SVG and AI vector files; Poppins font family; CADIT brand colours" },
+          // CADIT Vault: Marketing > Partner Marketing
+          { title: "Partner Marketing", url: "https://vault.caditglobal.com/sharing/LnaClY8Gi", desc: "ToffeeX (sales materials: electronics cooling, data centre, advanced cooling; brand logo); monday.com (sales materials, MDF guidelines, event materials: roll-up banners, post-event templates, event kit, brochures, partner asset library; brand logo); Ansys (MDF guidelines and disclaimers, co-funded event checklist, Elite Channel Partner logos)" }
         ] },
       { name: "Other Resources", note: "Approved items that fit no other group.",
         items: [
@@ -524,7 +846,7 @@ const HUB = [
   },
   homeExtra: { title: "Ansys Customer Portal", url: ANSYS.customerPortal },
   intro: "Ansys resources for CADIT.",
-   notice: "Ansys links may require a Synopsys partner account. For access, contact your department's manager or Ansys/Synopsys contact for guidance: Sales, Technical, Operations, or Marketing.",
+   notice: "Ansys links may require a Synopsys partner account. For access, contact your department's manager or Ansys/Synopsys contact for guidance: Sales, Presale Technical, Postsale Technical, Operations, or Marketing.",
     // ===== FREQUENTLY USED RESOURCES =====
     featured: { title: "Frequently Used Resources", items: [
       { title: "Ansys Learning Hub", url: ANSYS.learningHub, desc: "Training and learning plans" },
@@ -635,67 +957,319 @@ const HUB = [
           ] }
         ] },
 
-      // ---------------- TECHNICAL ----------------
-      { id: "technical", name: "Technical", desc: "Training, ideas portals, technical resources, and documentation",
-        intro: "Access technical training, product resources, engineering support, technology updates, and documentation to support your technical work with Ansys products.",
+      // ---------------- PRESALE TECHNICAL ----------------
+      // Structure: industry -> Internal / External. "#" = Vault link still to add.
+      { id: "presale-technical", name: "Presale Technical", desc: "Presales cases, demos, presentations, webinars, workshops and POCs by industry",
+        intro: "Technical material for presales: customer presales cases, POCs, product and industry presentations, webinars, seminars and workshops. Each industry is split into Internal (CADIT only) and External (can be shared with customers). Items marked \"link to add\" are waiting for their Vault link.",
         groups: [
-          { name: "Technical", items: [
-            { title: "Training resources", url: "https://synopsyspartners.sharepoint.com/sites/cptt" },
-            { title: "New & Emerging Technologies", url: "https://synopsyspartners.sharepoint.com/sites/cptt/SitePages/Information-on-New-Products.aspx" },
-            { title: "Technical resources", url: "https://synopsyspartners.sharepoint.com/sites/cptrc" }
+          { name: "Aerospace & Defense", items: [
+            {"title": "Armoured vehicle gate collision (Workbench LS-DYNA demo)", "url": "https://vault.caditglobal.com/sharing/YOIQfCwoN", "desc": "Internal only.", "access": "internal"},
+            {"title": "ST Engineering presale: Optics & Photonics Overview (pptx)", "url": "https://vault.caditglobal.com/sharing/BvGdoLmWi", "access": "internal"},
+            {"title": "ST Engineering presale: Optics & Photonics Overview (pdf)", "url": "https://vault.caditglobal.com/sharing/2xLuHJ4Gr", "access": "internal"},
+            {"title": "IM PH presale: Zemax OpticStudio overview", "url": "https://vault.caditglobal.com/sharing/VjID7CnQc", "desc": "CAD-IT Zemax OpticStudio product overview (pdf). Industry to confirm.", "access": "internal"},
+            {"title": "High-Fidelity Simulation Solutions for Satellites", "url": "https://vault.caditglobal.com/sharing/03lRiofqm", "access": "external"},
+            {"title": "Optimising Optical Design & Validation Workflows for A&D (deck 1)", "url": "https://vault.caditglobal.com/sharing/QOwzPlqoA", "access": "external"},
+            {"title": "Optimising Optical Design & Validation Workflows for A&D (deck 2)", "url": "https://vault.caditglobal.com/sharing/oSKCnuU2N", "access": "external"},
+            {"title": "A&D Optics Handbook 2025", "url": "https://vault.caditglobal.com/sharing/TsLIDzMX3", "access": "external"},
+            {"title": "Ansys Optics Riflescope Workflow", "url": "https://vault.caditglobal.com/sharing/cjRNQFPEK", "access": "external"},
+            {"title": "EO-IR Systems with Ansys Optics", "url": "https://vault.caditglobal.com/sharing/WHEh1hW2z", "access": "external"},
+            {"title": "Sensor Modeling for EO-IR Systems in Space", "url": "https://vault.caditglobal.com/sharing/caYdOZn2C", "access": "external"},
+            {"title": "Space Communications: Ansys Solution Overview", "url": "https://vault.caditglobal.com/sharing/2fb3SZDrF", "access": "external"},
+            {"title": "Ansys Optics Solutions for Airforce", "url": "https://vault.caditglobal.com/sharing/ust9YBxyp", "access": "external"},
+            {"title": "Ansys Optics Solutions for Military Applications", "url": "https://vault.caditglobal.com/sharing/gjEe13cpU", "access": "external"},
+            {"title": "Ansys Photonics Solutions for Air Force", "url": "https://vault.caditglobal.com/sharing/TGXpZ3YzA", "access": "external"},
+            {"title": "Ansys Speos for Aerospace", "url": "https://vault.caditglobal.com/sharing/oh7G05IKj", "access": "external"},
+            {"title": "JWST", "url": "https://vault.caditglobal.com/sharing/F66B0GgRn", "desc": "James Webb Space Telescope optics deck", "access": "external"},
+            {"title": "EMC Plus & Charge Plus (BRIN aviation research)", "url": "https://vault.caditglobal.com/sharing/oZIfNr8Sd", "access": "external"},
+            {"title": "Thermal Desktop (BRIN satellite research)", "url": "https://vault.caditglobal.com/sharing/uctZMSGdr", "access": "external"},
+            {"title": "Ansys Zemax OpticStudio Overview", "url": "https://vault.caditglobal.com/sharing/kZcXEbEyE", "desc": "Zemax lens design: telescopes, defence and space optics, cameras.", "access": "external"},
+            {"title": "Ansys Zemax OpticStudio Learning Resources & Support", "url": "https://vault.caditglobal.com/sharing/AZ95uX8s7", "access": "external"},
+            {"title": "04 - Demo STAR module (Zemax)", "url": "https://vault.caditglobal.com/sharing/YxpzjKnpQ", "desc": "Structural, thermal and optical performance (STOP).", "access": "external"},
+            {"title": "Ansys Optics: From Lenses to Full System", "url": "https://vault.caditglobal.com/sharing/BYmfU9zUA", "access": "external"},
+            {"title": "Ansys Zemax and Speos Introduction", "url": "https://vault.caditglobal.com/sharing/h3SRE7iGU", "access": "external"},
+            {"title": "Ansys Zemax Introduction", "url": "https://vault.caditglobal.com/sharing/sDwAeqkXY", "access": "external"},
+            {"title": "Ansys Zemax STAR Module", "url": "https://vault.caditglobal.com/sharing/7ZZtRRGS3", "access": "external"},
+            {"title": "Introduction to Ansys Zemax Training", "url": "https://vault.caditglobal.com/sharing/jXKU5In8B", "access": "external"}
           ] },
-          { name: "Ideas Portal Links", items: [
-            { title: "Structures Ideas Portal", url: "https://ansys-structures.ideas.aha.io/portal_session/new" },
-            { title: "Electronic Ideas Portal", url: "https://ansys-electronics.ideas.aha.io/portal_session/new" },
-            { title: "Material Ideas Portal", url: "https://ansys-materials.ideas.aha.io/portal_session/new" },
-            { title: "AI Ideas Portal", url: "https://ansys-simai.ideas.aha.io/portal_session/new" },
-            { title: "Fluids Ideas Portal", url: "https://ansys-fluids.ideas.aha.io/portal_session/new" },
-            { title: "3D Ideas Portal", url: "https://ansys-design.ideas.aha.io/portal_session/new" }
+          { name: "Agriculture & Food", items: [
+            {"title": "2025_CPG presale case", "url": "#", "desc": "Vault: SS - Technical Activity › Pre-sale › 2025_CPG. Industry to confirm.", "access": "internal"},
+            {"title": "Webinar script: AgriCulture & AgriTech (2024-09-19)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina (docx)", "access": "internal"},
+            {"title": "Webinar deck: Simulation Technologies for AgriCulture & AgriTech", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina (2024-09-19)", "access": "external"}
           ] },
-          {
-            name:"Documents", items: [
-              { title: "Technical Documentation and Reference Materials", url: "https://synopsyspartners.sharepoint.com/sites/cptrc/_layouts/15/SeeAll.aspx?Page=%2Fsites%2Fcptrc%2FSitePages%2FHome.aspx&InstanceId=f078392e-7eed-43fc-93b2-92dda89bac3c", desc:"Find technical documentation and reference materials through the Ansys Technical Resource Center document library" }
-            ]
-
-          },
-
-          // CADIT Vault
-          { name: "Training Content", items: [
-            { title: "ALH Training Resource", url: "https://vault.caditglobal.com/sharing/MyfXD2w3L", desc: "Fluid, Maxell - NVH, Structure" },
-            { title: "Ansys Course Syllabus", url: "https://vault.caditglobal.com/sharing/5nVVQhUY7", desc: "Course syllabi for Ansys Fluent, Mechanical, Explicit Dynamics, Motion, Motor-CAD, optiSLang, Polyflow, SpaceClaim, Rocky DEM, Workbench LS-DYNA, DesignXplorer, Mechanical APDL, Meshing and PyFluent, plus Training Course Outline and Training Catalogue 2023 (SG & MY)" },
-            { title: "Ansys Customized Exercises", url: "https://vault.caditglobal.com/sharing/7CtuxjXYy", desc: "Basic Sandwich Panel, Harmonic Analysis and Voltage Response of Piezoelectric Energy Harvester, Impact on Composite (LS-DYNA), Input Files - Beams and Shells Modeling" },
-            { title: "Ansys Training Material", url: "https://vault.caditglobal.com/sharing/kPm0ibh2K", desc: "2020R1 Instructor Material Designer, Ansys Linear Dynamics, Discovery Workshop, Intro Mech, Intro SCDM FEA, Rotor Dynamics" },
-            { title: "Ansys Optics Training (Lumerical & Zemax)", url: "https://vault.caditglobal.com/sharing/XGCy12VND", desc: "Lumerical: FDTD, solver details, simulation objects, material modeling, scripting, sweeps and optimization, far field, parallel computing, FE IDE, CHARGE, HEAT, DGTD, FEEM, INTERCONNECT, MODE, RCWA, STACK, LLM integration, PyLumerical MCP, course materials and example files, 2-day and 3-day course outlines; Zemax: OpticStudio Basics and Advanced, learning resources & TMS, training syllabus; Ansys Electronics Learning Resources & TMS; CADIT Customer Onboarding - Technical Support Section (IDN)" },
-            // Still in OneDrive: replace "#" with the Vault link after upload
-            { title: "Rocky Training Material", url: "#", desc: "Training_Tutorial" }
+          { name: "Automotive & Transportation", items: [
+            {"title": "2026_TMC presale case", "url": "#", "desc": "Vault: SS - Technical Activity › Pre-sale › 2026_TMC. Industry to confirm.", "access": "internal"},
+            {"title": "Ampas TH presale (sunburn analysis)", "url": "https://vault.caditglobal.com/sharing/HRwlpD4wQ", "access": "internal"},
+            {"title": "Honda IND presale (Speos headlamp)", "url": "https://vault.caditglobal.com/sharing/gRcPeLqjB", "access": "internal"},
+            {"title": "Honda TH presale (Speos interior lighting)", "url": "https://vault.caditglobal.com/sharing/9w4olnd5d", "access": "internal"},
+            {"title": "Toyoda Gosei presale (folder)", "url": "https://vault.caditglobal.com/sharing/s2ots7zE6", "access": "internal"},
+            {"title": "medini analyze vs ReliaSoft (comparison)", "url": "https://vault.caditglobal.com/sharing/cTk3zXUxO", "desc": "Feature comparison of medini analyze and ReliaSoft (docx)", "access": "internal"},
+            {"title": "Ansys Speos Premium Design: Technical Datasheet", "url": "https://vault.caditglobal.com/sharing/js9xEVYYQ", "access": "external"},
+            {"title": "Brake Simulation", "url": "https://vault.caditglobal.com/sharing/Nz3hPAAvG", "access": "external"},
+            {"title": "Chassis Structure Seam Welding Optimization", "url": "https://vault.caditglobal.com/sharing/FoXGioBCt", "access": "external"},
+            {"title": "Exterior and Interior Lighting Design & Simulation", "url": "https://vault.caditglobal.com/sharing/BCjutOtqX", "access": "external"},
+            {"title": "Automotive Lighting: Ansys Solutions Overview (pdf)", "url": "https://vault.caditglobal.com/sharing/O7mFtMR3O", "access": "external"},
+            {"title": "Automotive Lighting: Ansys Solutions Overview (pptx)", "url": "https://vault.caditglobal.com/sharing/JW71MEPVP", "access": "external"},
+            {"title": "Autonomous Solution: Sensing and Perception", "url": "https://vault.caditglobal.com/sharing/wO88VP05K", "access": "external"},
+            {"title": "LiDAR Virtual Development and Validation", "url": "https://vault.caditglobal.com/sharing/LvlnAFPj7", "access": "external"},
+            {"title": "Ansys Optics Solutions for Automotive", "url": "https://vault.caditglobal.com/sharing/OmWu8XUJr", "access": "external"},
+            {"title": "Rapid Lighting Map Prediction with Ansys Optics and SimAI", "url": "https://vault.caditglobal.com/sharing/foQbwuFgT", "access": "external"},
+            {"title": "Ansys Speos Product Presentations (incl. L&E to CADIT)", "url": "https://vault.caditglobal.com/sharing/CNnKvszhN", "access": "external"},
+            {"title": "Ansys Speos: UM workshop", "url": "https://vault.caditglobal.com/sharing/mC7DSvDCK", "access": "external"},
+            {"title": "Ansys Speos for Radiometric Analysis", "url": "https://vault.caditglobal.com/sharing/oQOroQOmQ", "access": "external"},
+            {"title": "medini analyze for Safety and Reliability Engineering", "url": "https://vault.caditglobal.com/sharing/3qGqFNUXt", "desc": "Functional safety (ISO 26262).", "access": "external"},
+            {"title": "medini analyze: Short Intro", "url": "https://vault.caditglobal.com/sharing/aaz3CQJrR", "access": "external"},
+            {"title": "ReliaSoft", "url": "https://vault.caditglobal.com/sharing/ajITMfacc", "desc": "ReliaSoft overview deck", "access": "external"},
+            {"title": "Granta Selector: Lightweight (transmission beam)", "url": "https://vault.caditglobal.com/sharing/uAPvmEWDC", "access": "external"},
+            {"title": "Workshop: AMTECH Granta Selector Lightweight", "url": "https://vault.caditglobal.com/sharing/gv32W8XsG", "desc": "Performance indices, automotive transmission cross-beam", "access": "external"}
           ] },
-
-          // CADIT Vault
-          { name: "Product Resources", items: [
-            { title: "Ansys Mechanical Presale", url: "https://vault.caditglobal.com/sharing/hc9Ee54JQ", desc: "Sam folder: Tool.stl, WP_45.stl" },
-            { title: "Deform", url: "https://vault.caditglobal.com/sharing/S4hCb1kxu", desc: "SSMC, DEF_PURGE_LOG, SSMC3_2025.02.18, SSMC3_2025.MON" },
-            { title: "Deform SSMC", url: "https://vault.caditglobal.com/sharing/7NpDabW1H", desc: "Share to customer, SSMC5_Proj11-Machine_Press" },
-            { title: "Ansys Mechanical Support Cases", url: "https://vault.caditglobal.com/sharing/axuLXbfji", desc: "STMicro, ST, SCG, SCG Chem Ball, RTI Pressure, Mitsu, Repco, PJ Parawood, Asahi, NUS, PAPE, PTT, PTT closing torque, PIP, Fabrinet, SUT, Power Integrations, SIIT, LS vs Autodyn - UP edu" },
-            { title: "Ansys Mechanical Presentations", url: "https://vault.caditglobal.com/sharing/MATWODqMX", desc: "Blast generated by Electrical Arc Flash with LS-DYNA [Internal], Brake Simulation, Chassis Structure Seam Welding Optimization, Collision Armoured Vehicle Gate with Workbench LS-DYNA - Demo [Internal], High-Fidelity Simulation Solutions for Satellites, Welding Benchmark Effects of Moving Arc - Validation" },
-            { title: "Ansys Product Resources", url: "", desc: "Electronics, Fluids, Hameed, Installation and Licensing, medini, Optics, plus AI & ML, Non-Destructive Testing and Ozone Generation decks",
-              children: [
-                { title: "Ansys Product Resources (main folder)", url: "https://vault.caditglobal.com/sharing/0dMDF6O1h", desc: "Electronics (EMC Plus & Charge Plus, BRIN); Fluids (Thermal Desktop, BRIN satellite; Hariz CFD presales); Hameed; Installation and Licensing; medini (medini analyze for Safety and Reliability, short intro, medini vs ReliaSoft); Optics (Lumerical FDTD, MODE, INTERCONNECT, CHARGE, multiphysics, PIC, quantum, metalens, inverse design, specifications, installation guides, Lumerical vs COMSOL; Zemax OpticStudio and Speos intros, STAR module, installation guides; Co-Packaged Optics (CPO), 3DIC multiphysics, optiSLang, AI for Photonics, SimAI lighting, PyLumerical MCP; industry decks for automotive, aerospace, air force, military, biosensors, IOL and human eye, glass, solar cells, colour metrology, molecular imaging, UV disinfection); Ansys AI and ML Solutions, Non-Destructive Testing, Ozone Generation" },
-                { title: "Fluids: CFD Presales Cases (Hariz)", url: "https://vault.caditglobal.com/sharing/T8Kqn2nEb", desc: "PRE-001 to PRE-012: Ansys CFD Solutions in General, CFD Case Studies by Sectors, Industrial Equipment and Home Appliances, Smoke Dispersion, Gas Dispersion with Multiple Wind Conditions, Gravity Oil Separator (Multiphase VOF), Electronics Thermal Management (Icepak AEDT), 1-way FSI of Cooler Block, PCB Thermal Analysis (Discovery), Oil & Gas Flare (CFD Combustion), Blast in Confined Environment (Fluent), Discovery Fluid Flow and Thermal Analysis; with case, mesh, Discovery and SpaceClaim files and animations" },
-                { title: "Installation and Licensing Guides (Hariz)", url: "https://vault.caditglobal.com/sharing/j29VANWjJ", desc: "LIC-001 to LIC-017: Ansys product installation and uninstallation (Windows, Linux), License Manager and license file installation, client licensing settings, shared license access, firewall exceptions, Windows host file, clearing temporary files, Remote Solve Manager (RSM), SpaceClaim and Discovery disco_level license, port connection check, batch job submission, parallel and RSM Fluent jobs" }
-              ] }
+          { name: "Chemical, Process & Mining", items: [
+            {"title": "Seminar notes: Process Industry (2026-03-20)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Seminar (docx)", "access": "internal"},
+            {"title": "Webinar scripts: Rocky solid particles, Mining, Combustion", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina (docx, 2024-07-10, 2024-09-10, 2024-11-20)", "access": "internal"},
+            {"title": "Seminar: KMUTNB Intro Fluid Products for Advanced Chemical Process (2021)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Seminar", "access": "external"},
+            {"title": "Seminar: Process Industry TH (2026-03-20)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Seminar", "access": "external"},
+            {"title": "Webinar deck: Solid Particle Handling in Process Industries with Rocky", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina (2024-07-10)", "access": "external"},
+            {"title": "Webinar deck: Simulation Technologies for Mining Industry", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina (2024-09-10)", "access": "external"},
+            {"title": "Webinar deck: Combustion Solutions for Industrial Processes", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina (2024-11-20)", "access": "external"},
+            {"title": "Workshop: Rocky", "url": "#", "desc": "Vault: SS - Technical Activity › Workshop › Rocky workshop", "access": "external"},
+            {"title": "Ansys Solutions for Ozone Generation", "url": "https://vault.caditglobal.com/sharing/VJbYqhIig", "access": "external"},
+            {"title": "PRE-001 Ansys CFD Solutions in General", "url": "https://vault.caditglobal.com/sharing/t4PRkQ2TT", "access": "external"},
+            {"title": "PRE-002 CFD Case Studies by Sectors", "url": "https://vault.caditglobal.com/sharing/tt6a7wFAG", "access": "external"}
           ] },
+          { name: "Construction, Buildings & HVAC", items: [
+            {"title": "Concrete cracking vs metal yielding POC", "url": "https://vault.caditglobal.com/sharing/jcO1lBA19", "desc": "Comparison model of concrete cracking and metal yielding (zip)", "access": "internal"},
+            {"title": "PRE-004 Smoke Dispersion: simulation model", "url": "https://vault.caditglobal.com/sharing/r3F8XQmeP", "desc": "Smoke dispersion simulation model (wbpz)", "access": "internal"},
+            {"title": "Seminar: Revolutionizing Building Design with Ansys (EIT, 2024-07-24)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Seminar", "access": "external"},
+            {"title": "PRE-004 Smoke Dispersion Analysis using CFD", "url": "https://vault.caditglobal.com/sharing/rZmmQYxvb", "desc": "Presentation deck", "access": "external"}
+          ] },
+          { name: "Electronics & Semiconductor", items: [
+            {"title": "Via Optronics presale", "url": "https://vault.caditglobal.com/sharing/Aczl5ELsH", "access": "internal"},
+            {"title": "AI CPO multiphysics photonics worksheet", "url": "https://vault.caditglobal.com/sharing/d0dw248b9", "desc": "AI and co-packaged optics multiphysics worksheet (xlsx)", "access": "internal"},
+            {"title": "Lumerical FDTD specification (docx)", "url": "https://vault.caditglobal.com/sharing/WbTOgYrme", "desc": "For TOR / proposals.", "access": "internal"},
+            {"title": "Lumerical INTERCONNECT specification (docx)", "url": "https://vault.caditglobal.com/sharing/m7BtFinZa", "desc": "For TOR / proposals.", "access": "internal"},
+            {"title": "Lumerical MODE specification (docx)", "url": "https://vault.caditglobal.com/sharing/yqHrjq5w8", "desc": "For TOR / proposals.", "access": "internal"},
+            {"title": "Lumerical Multiphysics specification (docx)", "url": "https://vault.caditglobal.com/sharing/RnxKDPiZA", "desc": "For TOR / proposals.", "access": "internal"},
+            {"title": "Lumerical Specifications (docx)", "url": "https://vault.caditglobal.com/sharing/6q3WLI0CL", "desc": "For TOR / proposals.", "access": "internal"},
+            {"title": "Ansys Lumerical vs COMSOL (comparison)", "url": "https://vault.caditglobal.com/sharing/Rty5rXYuP", "access": "internal"},
+            {"title": "Photonic Simulation Software Comparison", "url": "https://vault.caditglobal.com/sharing/s5tyZQccu", "desc": "Comparison of photonic simulation tools (docx)", "access": "internal"},
+            {"title": "Webinar script: GPU-Based HPC (2024-05-29)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina (docx)", "access": "internal"},
+            {"title": "Seminar: KMUTNB device modeling (parts 3 and 4, 2021)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Seminar", "access": "external"},
+            {"title": "Webinar deck: Accelerating Innovation Through GPU-Based HPC", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina (2024-05-29)", "access": "external"},
+            {"title": "Ansys Optics and Photonics for Semiconductor Intro", "url": "#", "desc": "Vault: Optics & Photonics Technical Activity", "access": "external"},
+            {"title": "Ansys Optics & Photonics for Metamaterial", "url": "https://vault.caditglobal.com/sharing/LY4cL17K9", "access": "external"},
+            {"title": "Photonics and Electromagnetics Modelling with Ansys", "url": "https://vault.caditglobal.com/sharing/IaVqIsnaL", "access": "external"},
+            {"title": "2026 R1 Ansys Lumerical (SEA)", "url": "https://vault.caditglobal.com/sharing/oZ61fuj7j", "access": "external"},
+            {"title": "Comprehensive Optical & Photonics System Design & Simulation with Ansys", "url": "https://vault.caditglobal.com/sharing/bbkNLFTKP", "access": "external"},
+            {"title": "Intro to Ansys Optics inside Ansys Multiphysics Campus", "url": "https://vault.caditglobal.com/sharing/01YZ7jqGK", "access": "external"},
+            {"title": "Ansys Optics & Photonics: Telecom", "url": "https://vault.caditglobal.com/sharing/LQ2SrAu5P", "access": "external"},
+            {"title": "Quantum Photonics", "url": "https://vault.caditglobal.com/sharing/IEDFH0dZ3", "access": "external"},
+            {"title": "Deep Dive: Quantum Photonics", "url": "https://vault.caditglobal.com/sharing/Ywyo0T8lF", "access": "external"},
+            {"title": "Zemax HPC", "url": "https://vault.caditglobal.com/sharing/TZe1vh5iM", "access": "external"},
+            {"title": "Ansys Optics Applications", "url": "https://vault.caditglobal.com/sharing/L5FqoygG0", "access": "external"},
+            {"title": "Ansys Optics: Applications & Case Studies", "url": "https://vault.caditglobal.com/sharing/ziQf9rM9G", "access": "external"},
+            {"title": "CAD IT Optics & Photonics", "url": "https://vault.caditglobal.com/sharing/KrCA3jGxl", "desc": "CADIT's Ansys optics and photonics offering.", "access": "external"},
+            {"title": "Ansys Lumerical for Photonic Integrated Circuit", "url": "https://vault.caditglobal.com/sharing/0S0pVokcK", "access": "external"},
+            {"title": "Ansys Lumerical for Quantum", "url": "https://vault.caditglobal.com/sharing/l3mnU2HTb", "access": "external"},
+            {"title": "Ansys Lumerical Solutions for Microwave Photonics", "url": "https://vault.caditglobal.com/sharing/0mvc2QAGb", "access": "external"},
+            {"title": "Ansys Lumerical Solutions for Nanotechnology", "url": "https://vault.caditglobal.com/sharing/ix4kG0PiF", "access": "external"},
+            {"title": "Ansys Lumerical Solutions for Optical Fibres, Lasers and Semiconductors", "url": "https://vault.caditglobal.com/sharing/Wkj5fqFDr", "access": "external"},
+            {"title": "Ansys Lumerical Solutions for Optical Fibres", "url": "https://vault.caditglobal.com/sharing/zGgipB8v3", "access": "external"},
+            {"title": "Ansys Lumerical Solutions for Optical Packaging", "url": "https://vault.caditglobal.com/sharing/Ds8ekvdqQ", "access": "external"},
+            {"title": "Ansys Lumerical Solutions for Semiconductors", "url": "https://vault.caditglobal.com/sharing/ql8uTh78N", "access": "external"},
+            {"title": "Photonic Integrated Circuits Design with Ansys Lumerical (pdf)", "url": "https://vault.caditglobal.com/sharing/4s3yHdWnI", "access": "external"},
+            {"title": "Inverse design of PIC components using Lumerical", "url": "https://vault.caditglobal.com/sharing/t23n5VFhF", "access": "external"},
+            {"title": "III-V Electro-Absorption Modulator", "url": "https://vault.caditglobal.com/sharing/a94FyUVlk", "access": "external"},
+            {"title": "MEMS-based Fabry-Perot Cavity", "url": "https://vault.caditglobal.com/sharing/yzHHYjTk0", "access": "external"},
+            {"title": "Photonic Solutions Customer Presentation", "url": "https://vault.caditglobal.com/sharing/15OntBscx", "access": "external"},
+            {"title": "PID optimization (PW2025)", "url": "https://vault.caditglobal.com/sharing/0fzKLx8uY", "access": "external"},
+            {"title": "OWTNM2025 presentation", "url": "https://vault.caditglobal.com/sharing/iywHINd7M", "access": "external"},
+            {"title": "CLEO26 Inverse Design", "url": "https://vault.caditglobal.com/sharing/qQz39g6bF", "access": "external"},
+            {"title": "Co-Packaged Optics Design Highlights", "url": "https://vault.caditglobal.com/sharing/j3wk2knnX", "access": "external"},
+            {"title": "CPO Solutions Overview", "url": "https://vault.caditglobal.com/sharing/JnxsrFQSo", "access": "external"},
+            {"title": "CPO Intro", "url": "https://vault.caditglobal.com/sharing/tbg76t5VM", "access": "external"},
+            {"title": "Generic Introduction to CPO", "url": "https://vault.caditglobal.com/sharing/hJBpvsyCA", "access": "external"},
+            {"title": "3DIC MultiPhysics", "url": "https://vault.caditglobal.com/sharing/HMQGEp27U", "access": "external"},
+            {"title": "Multi-Physics Analyses for Next Gen 3DIC Systems", "url": "https://vault.caditglobal.com/sharing/qchVsIRO9", "access": "external"},
+            {"title": "Synopsys PIC Solutions and 3DIC Integration", "url": "https://vault.caditglobal.com/sharing/sW1mi4HUj", "access": "external"},
+            {"title": "optiSLang introduction", "url": "https://vault.caditglobal.com/sharing/1Md1nEv1A", "access": "external"},
+            {"title": "optiSLang + Lumerical Design Optimization webinar (2026)", "url": "https://vault.caditglobal.com/sharing/aU5Vu9oYh", "access": "external"},
+            {"title": "The future of optical simulation", "url": "https://vault.caditglobal.com/sharing/0IPDl9nuT", "access": "external"},
+            {"title": "AI for Photonics", "url": "https://vault.caditglobal.com/sharing/NDGp2Hev0", "access": "external"},
+            {"title": "Ansys AI Companion Guide", "url": "https://vault.caditglobal.com/sharing/1abKmn9Br", "access": "external"},
+            {"title": "PyLumerical MCP setup instructions", "url": "https://vault.caditglobal.com/sharing/xStJeeahB", "access": "external"},
+            {"title": "Ansys Lumerical Brochures", "url": "https://vault.caditglobal.com/sharing/ZfmmnhxuT", "desc": "Including the CAD-IT version", "access": "external"},
+            {"title": "Ansys Lumerical Enterprise Specifications", "url": "https://vault.caditglobal.com/sharing/OCVaieFyg", "desc": "Specification sheet (pdf)", "access": "external"},
+            {"title": "Ansys Lumerical FDTD Introduction and Metalens", "url": "https://vault.caditglobal.com/sharing/UZ83vaOde", "access": "external"},
+            {"title": "Ansys Lumerical Feature Updates 2023-2024", "url": "https://vault.caditglobal.com/sharing/isY78l0AK", "access": "external"},
+            {"title": "Ansys Lumerical Introduction", "url": "https://vault.caditglobal.com/sharing/FJJAFKSXB", "access": "external"},
+            {"title": "Ansys Lumerical Module Capabilities", "url": "https://vault.caditglobal.com/sharing/tJuvgCaWy", "access": "external"},
+            {"title": "Designing Large-Scale Metalens using Lumerical and Zemax", "url": "https://vault.caditglobal.com/sharing/6s37xe0Bz", "access": "external"},
+            {"title": "Lumerical Zemax Video Demo", "url": "https://vault.caditglobal.com/sharing/OBa4BudUY", "access": "external"},
+            {"title": "Photonics Simulation using Ansys Lumerical (Aug 2023)", "url": "https://vault.caditglobal.com/sharing/ZcW1Sh3Ka", "access": "external"},
+            {"title": "Photoluminescence", "url": "https://vault.caditglobal.com/sharing/Ps7sumyuY", "access": "external"},
+            {"title": "Ansys Optics & Photonics Introduction", "url": "https://vault.caditglobal.com/sharing/SdRWgaVsr", "access": "external"},
+            {"title": "Ansys Optics & Photonics Introduction (version 2)", "url": "https://vault.caditglobal.com/sharing/GiXYSS3s8", "access": "external"},
+            {"title": "Ansys Optics and Photonics (pdf)", "url": "https://vault.caditglobal.com/sharing/okFNyWWOv", "access": "external"},
+            {"title": "Ansys Photonics and Optics Applications", "url": "https://vault.caditglobal.com/sharing/0GXEfCqlm", "access": "external"},
+            {"title": "PRE-007 Electronics Thermal Management using Icepak AEDT", "url": "https://vault.caditglobal.com/sharing/dcsRmdHjJ", "access": "external"},
+            {"title": "PRE-009 PCB Thermal Analysis using Ansys Discovery", "url": "https://vault.caditglobal.com/sharing/Lu9GY9XTu", "access": "external"},
+            {"title": "Workshop: Ansys Lumerical FDTD", "url": "https://vault.caditglobal.com/sharing/CQdSTjfoF", "access": "external"},
+            {"title": "Workshop: nanoSkunkWorkX Optics & Photonics", "url": "https://vault.caditglobal.com/sharing/2MKxpGGcT", "desc": "Ansys Optics & Photonics Overview (pdf)", "access": "external"}
+          ] },
+          { name: "Energy & Power", items: [
+            {"title": "2026_PV Power presale case", "url": "#", "desc": "Vault: SS - Technical Activity › Pre-sale › 2026_PV Power", "access": "internal"},
+            {"title": "Webinar script: Process and Energy Industries TH (2025-06-20)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina (docx)", "access": "internal"},
+            {"title": "Blast from Electrical Arc Flash with LS-DYNA", "url": "https://vault.caditglobal.com/sharing/0aNupdpPf", "desc": "Internal only.", "access": "internal"},
+            {"title": "Webinar decks: Ansys Simulation in the Process and Energy Industries (ENG, EN-TH)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina (2025-06-19, 2025-06-20)", "access": "external"},
+            {"title": "Ansys Solutions for Solar Cells", "url": "https://vault.caditglobal.com/sharing/8cS7LN9pQ", "access": "external"}
+          ] },
+          { name: "Healthcare, Pharma & Biotech", items: [
+            {"title": "Rohto IND IOL POC: IOL sample files", "url": "https://vault.caditglobal.com/sharing/u16Xj2sy8", "access": "internal"},
+            {"title": "Rohto IND IOL POC: human eye models", "url": "https://vault.caditglobal.com/sharing/z6eydIRAc", "access": "internal"},
+            {"title": "Rohto IND IOL POC: notes", "url": "https://vault.caditglobal.com/sharing/TESZvRbkp", "access": "internal"},
+            {"title": "Webinar scripts: Pharmaceutical (2024-08-23, 2025-10-15)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina (docx)", "access": "internal"},
+            {"title": "Webinar decks: Pharmaceutical Process and Applications; Pharmaceutical and F&B", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina (2024-08-23, 2025-10-15)", "access": "external"},
+            {"title": "Ansys Optics and Photonics for Healthcare", "url": "https://vault.caditglobal.com/sharing/fsWxTNNal", "access": "external"},
+            {"title": "Ansys Optics & Photonics for Biosensors", "url": "https://vault.caditglobal.com/sharing/Lead9W3Wk", "access": "external"},
+            {"title": "Ansys Optics Solutions for IOL", "url": "https://vault.caditglobal.com/sharing/FwiMPPeiA", "access": "external"},
+            {"title": "Ansys Optics Solutions for Molecular Imaging", "url": "https://vault.caditglobal.com/sharing/laJU8oCK7", "access": "external"},
+            {"title": "Human eye model and contact lens design", "url": "https://vault.caditglobal.com/sharing/CZTuVzhe0", "access": "external"},
+            {"title": "Modelling Intraocular Lenses Using Diffractive Surfaces", "url": "https://vault.caditglobal.com/sharing/03Sg7SddR", "access": "external"},
+            {"title": "Modelling the Human Eye and Designing Presbyopia Correction", "url": "https://vault.caditglobal.com/sharing/rMr4Y5Oo7", "access": "external"},
+            {"title": "Relief-Type Diffractive IOL", "url": "https://vault.caditglobal.com/sharing/hw4tBagBc", "access": "external"},
+            {"title": "UV Disinfection by Fluent", "url": "https://vault.caditglobal.com/sharing/XNZ5vVOo2", "access": "external"},
+            {"title": "UV Disinfection by Optics", "url": "https://vault.caditglobal.com/sharing/9UyEEq1tX", "access": "external"}
+          ] },
+          { name: "Industrial Equipment & Consumer Products", items: [
+            {"title": "2026_LineMaker presale case", "url": "#", "desc": "Vault: SS - Technical Activity › Pre-sale › 2026_LineMaker. Industry to confirm.", "access": "internal"},
+            {"title": "PAPE meshing POC (RC2 with ramp)", "url": "https://vault.caditglobal.com/sharing/ug3So0K6L", "desc": "Industry to confirm.", "access": "internal"},
+            {"title": "Thermal-mechanical topology optimization POC", "url": "https://vault.caditglobal.com/sharing/zDqAKRN7z", "access": "internal"},
+            {"title": "Lighting & Equipment presale: Speos input files", "url": "https://vault.caditglobal.com/sharing/rIJfjDdVz", "access": "internal"},
+            {"title": "Lighting & Equipment presale: Speos output files", "url": "https://vault.caditglobal.com/sharing/IKam4TGRv", "access": "internal"},
+            {"title": "Lighting & Equipment presale: Speos wall lamp model", "url": "https://vault.caditglobal.com/sharing/HvAVhrt1W", "access": "internal"},
+            {"title": "Lighting & Equipment presale: LED model", "url": "https://vault.caditglobal.com/sharing/ctjvhq1IL", "desc": "LED_start, LED spectrum", "access": "internal"},
+            {"title": "Lighting & Equipment presale: reflector model", "url": "https://vault.caditglobal.com/sharing/1NQKtxPx6", "access": "internal"},
+            {"title": "Lighting & Equipment presale: TIR lens model", "url": "https://vault.caditglobal.com/sharing/JpYphyAEE", "access": "internal"},
+            {"title": "Interior Lighting Workflow (Speos)", "url": "https://vault.caditglobal.com/sharing/0eL3EpsxB", "access": "external"},
+            {"title": "Seminar: Industrial Equipment and Home Appliances (2024-11-15, 3 decks)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Seminar", "access": "external"},
+            {"title": "Webinar decks: Industrial Equipment and Home Appliances TH (2025-07-25)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina", "access": "external"},
+            {"title": "Workshop: Ansys Discovery Fluid (2026-07-30)", "url": "#", "desc": "Vault: SS - Technical Activity › Workshop › 20260730_Ansys Discovery-Fluid", "access": "external"},
+            {"title": "Teknologi Simulasi Ansys untuk Mesin Listrik", "url": "https://vault.caditglobal.com/sharing/pqXXUhDp9", "desc": "Ansys simulation for electric machines (Bahasa)", "access": "external"},
+            {"title": "Ansys Solutions for Non-Destructive Testing", "url": "https://vault.caditglobal.com/sharing/CIccWXQFR", "access": "external"},
+            {"title": "Ansys Optics for Glass Industries", "url": "https://vault.caditglobal.com/sharing/DjKlzDSPi", "access": "external"},
+            {"title": "Ansys Optics & Photonics for Colour Metrology & Colourimetry", "url": "https://vault.caditglobal.com/sharing/xt1vVESID", "access": "external"},
+            {"title": "PRE-003 CFD for Industrial Equipment and Home Appliances", "url": "https://vault.caditglobal.com/sharing/vmVBBIxYF", "access": "external"},
+            {"title": "PRE-008 1-way FSI of Cooler Block", "url": "https://vault.caditglobal.com/sharing/HQuVSVI5E", "desc": "Presentation (pdf) and cooler block model", "access": "external"},
+            {"title": "PRE-012 Ansys Discovery Fluid Flow and Thermal Analysis", "url": "https://vault.caditglobal.com/sharing/FZnKckiHr", "access": "external"},
+            {"title": "Welding Benchmark: Effects of Moving Arc (validation)", "url": "https://vault.caditglobal.com/sharing/ulYrUthvl", "access": "external"},
+            {"title": "Ansys AI and ML Solutions", "url": "https://vault.caditglobal.com/sharing/Ul49XDgLN", "access": "external"},
+            {"title": "Ansys Granta Materials", "url": "https://vault.caditglobal.com/sharing/vb6uy1RDf", "access": "external"},
+            {"title": "Workshop: nanoSkunkWorkX Granta Selector", "url": "https://vault.caditglobal.com/sharing/YMSqDGEHn", "desc": "Granta overview, MDS in Mechanical, performance index, Eco Audit, Synthesizer", "access": "external"}
+          ] },
+          { name: "Marine & Offshore", items: [
+            {"title": "Arch POC", "url": "https://vault.caditglobal.com/sharing/bYzxTVn1K", "desc": "Naval architecture case NAM SA-AYS-01 (Workbench model, CAD, latest and previous case decks).", "access": "internal"}
+          ] },
+          { name: "Oil & Gas", items: [
+            {"title": "2022_TTCL OJT case file", "url": "#", "desc": "Vault: SS - Technical Activity › Pre-sale › 2022_TTCL-OJT case file. Industry to confirm.", "access": "internal"},
+            {"title": "Petronas CZM POC", "url": "https://vault.caditglobal.com/sharing/IVC6ZHp94", "access": "internal"},
+            {"title": "TechnipFMC hands-on workshop POC: buckling", "url": "https://vault.caditglobal.com/sharing/mUO1kma5V", "access": "internal"},
+            {"title": "TechnipFMC hands-on workshop POC: nonlinear", "url": "https://vault.caditglobal.com/sharing/GqTwC6BO4", "access": "internal"},
+            {"title": "PRE-005 Gas Dispersion with Multiple Wind Conditions", "url": "https://vault.caditglobal.com/sharing/faLVpEkqk", "access": "external"},
+            {"title": "PRE-006 Gravity Oil Separator using Multiphase VOF", "url": "https://vault.caditglobal.com/sharing/xsrHVTbLh", "desc": "Presentation deck and Fluent case file", "access": "external"},
+            {"title": "PRE-010 Oil & Gas Flare Analysis using CFD Combustion", "url": "https://vault.caditglobal.com/sharing/WTh0dCE2G", "desc": "Presentation deck and Fluent case file", "access": "external"},
+            {"title": "PRE-011 Blast in Confined Environment using Fluent", "url": "https://vault.caditglobal.com/sharing/KjfA5hPxS", "desc": "Presentation deck, Fluent case file and animations", "access": "external"}
+          ] },
+          { name: "Sustainability & Water", items: [
+            {"title": "Seminar: Net-Zero with PTTINL (2024-11-28, 2 decks)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Seminar", "access": "external"},
+            {"title": "Seminar: Net-Zero with TNChe (2025-05-20)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Seminar", "access": "external"},
+            {"title": "Webinar: Driving Innovation and Sustainability toward Net-Zero (2025-04-23)", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina", "access": "external"},
+            {"title": "Workshop: AMTECH Granta Selector Eco Audit (drink bottle)", "url": "https://vault.caditglobal.com/sharing/GBLm7WTcF", "access": "external"}
+          ] },
+          { name: "Academic & Research", items: [
+            {"title": "2026_MU presale case", "url": "#", "desc": "Vault: SS - Technical Activity › Pre-sale › 2026_MU. Industry to confirm.", "access": "internal"},
+            {"title": "AMSERU IIUM presale (Granta composite driveshaft)", "url": "https://vault.caditglobal.com/sharing/Mbq2R034U", "desc": "Driveshaft demo kit; Dr Suazlan, CQD absorption", "access": "internal"},
+            {"title": "Monash presale (Zemax non-sequential, VLC)", "url": "https://vault.caditglobal.com/sharing/U0BE9RdMr", "desc": "Zemax non-sequential demos, demo session 2, time domain analysis, VLC and MMW papers, follow-up enquiries", "access": "internal"},
+            {"title": "NARIT TOR (Zemax OpticStudio)", "url": "https://vault.caditglobal.com/sharing/qvmZ90TL7", "access": "internal"},
+            {"title": "UM presale (Granta polymer rocker arm)", "url": "https://vault.caditglobal.com/sharing/gUMwi68yy", "access": "internal"},
+            {"title": "Special Lecture Fisika ITS (Lumerical, OpticStudio, Speos)", "url": "https://vault.caditglobal.com/sharing/GBHpbG0fT", "access": "external"},
+            {"title": "Workshop: A-STAR SIMTech (Lumerical FDTD)", "url": "https://vault.caditglobal.com/sharing/QR22nHrvN", "access": "external"},
+            {"title": "Workshop: UIA Photonics Unit (micro-LED, OLED, Intro to Optics & Photonics, Lumerical FDTD & STACK)", "url": "https://vault.caditglobal.com/sharing/vqgJje4LP", "desc": "Micro-LED, simple OLED, patterned and planar OLED, OLED workshop, Introduction to Ansys Optics & Photonics, Introduction to Ansys Lumerical FDTD & STACK, Zemax non-sequential ray tracing", "access": "external"},
+            {"title": "Workshop: UM (Speos, Zemax)", "url": "https://vault.caditglobal.com/sharing/EbIt4CUew", "access": "external"},
+            {"title": "Workshop: UPNM Lumerical FDE", "url": "https://vault.caditglobal.com/sharing/9lyttbeDc", "access": "external"},
+            {"title": "Workshop: UPNM Lumerical FDTD", "url": "https://vault.caditglobal.com/sharing/QhPSU219e", "access": "external"},
+            {"title": "Workshop: UPNM Zemax OpticStudio", "url": "https://vault.caditglobal.com/sharing/WzjTAEKdp", "access": "external"},
+            {"title": "Granta EduPack Synthesizer", "url": "https://vault.caditglobal.com/sharing/75AVv1vSU", "access": "external"}
+          ] },
+          { name: "General (All Industries)", items: [
+            {"title": "Browse full Vault folders", "url": "", "desc": "Whole folders, for browsing everything at once. Single files are listed under their industry above.", "children": [{"title": "SS - Technical Activity", "url": "https://vault.caditglobal.com/sharing/aUSP9CP71"}, {"title": "Optics & Photonics", "url": "https://vault.caditglobal.com/sharing/Q6m9i2Gs9"}, {"title": "Optics & Photonics › Pre-Sales", "url": "https://vault.caditglobal.com/sharing/fJ9Qiw5kU"}, {"title": "Optics & Photonics › Pre-Sales › Presentation", "url": "https://vault.caditglobal.com/sharing/4IScdrp4P"}, {"title": "Optics & Photonics › Workshop", "url": "https://vault.caditglobal.com/sharing/i54CpVMe1"}, {"title": "Optics & Photonics Technical Activity", "url": "https://vault.caditglobal.com/sharing/retsuB0ir"}, {"title": "Ansys Product Resources", "url": "https://vault.caditglobal.com/sharing/0dMDF6O1h"}, {"title": "Ansys Optics Solutions", "url": "https://vault.caditglobal.com/sharing/pLEgyBqAx"}, {"title": "CFD Presales Cases", "url": "https://vault.caditglobal.com/sharing/T8Kqn2nEb"}, {"title": "Ansys Mechanical Presentations", "url": "https://vault.caditglobal.com/sharing/MATWODqMX"}, {"title": "Ansys Mechanical Presale (Sam)", "url": "https://vault.caditglobal.com/sharing/hc9Ee54JQ"}], "access": "internal"},
+            {"title": "Ansys partner technical resources", "url": "", "desc": "Ansys partner SharePoint (partner login)", "children": [{"title": "Technical resources", "url": "https://synopsyspartners.sharepoint.com/sites/cptrc", "desc": "Ansys Technical Resource Center"}, {"title": "New & Emerging Technologies", "url": "https://synopsyspartners.sharepoint.com/sites/cptt/SitePages/Information-on-New-Products.aspx", "desc": "Information on new Ansys products"}], "access": "internal"},
+            {"title": "Proposal templates", "url": "#", "desc": "Vault: SS - Technical Activity › Consult › Proposal_From", "access": "internal"}
+          ] }
+        ] },
 
-          // CADIT Vault
-          { name: "SS - Technical Activity", items: [
-            { title: "SS - Technical Activity", url: "https://vault.caditglobal.com/sharing/aUSP9CP71", desc: "Account_Review (2023, 2024, 2025 CAD-IT_Ansys Account Review Meeting - TEB); Consult (2023_Datacenter_Shopee_TUL, 2025_pressure vessel_PTTINI, 2026_HL, Proposal_From); Event_Seminar (KMUTNB, EIT, PTTINL, TNChe, Industrial Equipment and Home Appliances, Process Industry, Net-Zero); Event_Webrina (GPU-Based HPC, Solid Particle Handling with Rocky, Pharmaceutical, Mining, Agriculture & AgriTech, Combustion, Net-Zero, Process and Energy Industries, Industrial Equipment and Home Appliances, CADIT Ansys Synopsys template); Post-Sale (Ansys Knowledge Resources, CAD-IT Knowledge Resources, CCM, CCS, CCT, Fundamental_Book, Genaral_Issue, hardware-recom); Pre-sale (2022_TTCL-OJT case file, 2025_CPG, 2026_LineMaker, 2026_MU, 2026_PV Power, 2026_TMC); Workshop (20260730_Ansys Discovery-Fluid, Rocky workshop)" },
-            { title: "Optics & Photonics Technical Activity", url: "https://vault.caditglobal.com/sharing/retsuB0ir", desc: "Special Lecture Fisika ITS (Lumerical, OpticStudio, Speos), 2026 R1 Ansys Lumerical (SEA), Optics & Photonics for Metamaterial, Optics and Photonics for Healthcare, Comprehensive Optical & Photonics System Design, Exterior and Interior Lighting Design, Ansys Optics inside Multiphysics Campus, Optical Design Workflows for Aerospace & Defence, Photonics and Electromagnetics Modelling, Teknologi Simulasi Ansys untuk Mesin Listrik" },
-            { title: "Optics & Photonics", url: "", desc: "Post-Sales, Pre-Sales and Workshop folders for Lumerical, Zemax, Speos and Granta",
-              children: [
-                { title: "Optics & Photonics (main folder)", url: "https://vault.caditglobal.com/sharing/Q6m9i2Gs9", desc: "Post-Sales, Pre-Sales, Workshop" },
-                { title: "Post-Sales", url: "https://vault.caditglobal.com/sharing/FfQjwhMdi", desc: "Lumerical Cases (A-STAR Chen Nan, DSO Natasha Interconnect, NTU Cloud Burst, NUS Yun Da, Rakesh Interconnect); Zemax Cases (Aalim ZPL Solves, Allen Optronics, Dr Ray A-STAR, Lay Boon POP, Thaze Simtech, Xinan A-STAR); Zemax Training Materials (AZOS Essential Operations, OpticStudio Overview, Advanced Laser and Fiber, AZOS Training Lecture, Mixed-mode system)" },
-                { title: "Pre-Sales", url: "https://vault.caditglobal.com/sharing/fJ9Qiw5kU", desc: "Ampas TH (Sunburn Analysis), AMSERU IIUM (Granta Selector composite driveshaft demo), Honda IND (Speos headlamp), Honda TH (Speos interior lighting), IM PH (Zemax OpticStudio overview), Lighting & Equipment (Speos input/output files, interior lighting workflow), Monash (Zemax non-sequential demos, VLC), NARIT TOR (Zemax OpticStudio), POC (Rohto IND IOL), Presentation (Lumerical, Speos, Zemax, Granta, automotive lighting, LiDAR, EO-IR, quantum photonics, space communications, A&D Optics Handbook, Zemax HPC, CAD IT Optics & Photonics), ST Engineering (Optics & Photonics overview), Toyoda Gosei (Speos Premium datasheet, automotive lighting), UM (Granta Selector polymer rocker arm demo), Via Optronics" },
-                { title: "Workshop", url: "https://vault.caditglobal.com/sharing/i54CpVMe1", desc: "A-STAR SIMTech (Lumerical FDTD), AMTECH (Granta Selector lightweight, Eco Audit), Ansys Workshop nanoSkunkWorkX (Granta Selector, Optics & Photonics), UIA Photonics Unit (micro-LED, OLED, Lumerical FDTD & STACK, Zemax non-sequential), UM (Speos and Zemax workshops), UPNM Lumerical FDE (SiO waveguide sweeps), UPNM Lumerical FDTD (nanohole array, micro-LED STACK), UPNM Zemax OpticStudio (principle & optimization, laser & fiber), Ansys Lumerical FDTD Workshop" }
-              ] }
+      // ---------------- POSTSALE TECHNICAL ----------------
+      { id: "postsale-technical", name: "Postsale Technical", desc: "Training, support cases, consulting, installation and licensing by industry",
+        intro: "Technical material after the sale: customer training, support cases, consulting projects, installation and licensing guides, and Ansys technical documentation. Each industry is split into Internal (CADIT only) and External (can be shared with customers). Items marked \"link to add\" are waiting for their Vault link.",
+        groups: [
+          { name: "Aerospace & Defense", items: [
+            {"title": "Lumerical case: DSO Natasha Interconnect", "url": "https://vault.caditglobal.com/sharing/WXSy2k1Jm", "access": "internal"},
+            {"title": "Zemax OpticStudio Pro installation guide (DSO)", "url": "https://vault.caditglobal.com/sharing/TuPk2YpYQ", "access": "internal"},
+            {"title": "Zemax training", "url": "", "desc": "Vault: Training › Zemax", "children": [{"title": "OpticStudio Basics (2024)", "url": "https://vault.caditglobal.com/sharing/i3YtJhqXP"}, {"title": "OpticStudio Advanced (2024)", "url": "https://vault.caditglobal.com/sharing/wxeZYXjyE"}, {"title": "AZOS Learning Resources & TMS", "url": "https://vault.caditglobal.com/sharing/o2OaAvuod"}, {"title": "Introduction to Ansys Zemax OpticStudio", "url": "https://vault.caditglobal.com/sharing/y49Tl6Clv"}, {"title": "Zemax Training Syllabus (Basic & Advanced)", "url": "https://vault.caditglobal.com/sharing/3IkNgqHs2"}], "access": "external"},
+            {"title": "Zemax training materials (Optics Post-Sales)", "url": "", "desc": "Vault: Optics & Photonics › Post-Sales › Zemax Training Materials", "children": [{"title": "AZOS Essential Operations", "url": "https://vault.caditglobal.com/sharing/XMnSosWdT"}, {"title": "Ansys Zemax OpticStudio Overview", "url": "https://vault.caditglobal.com/sharing/Y6rhGDU89"}, {"title": "Advanced: Laser and Fiber", "url": "https://vault.caditglobal.com/sharing/4Oj3DglQW"}, {"title": "AZOS Training Lecture", "url": "https://vault.caditglobal.com/sharing/2XSafj4Ci"}, {"title": "Mixed-mode system", "url": "https://vault.caditglobal.com/sharing/U74NwL2wr"}], "access": "external"}
+          ] },
+          { name: "Automotive & Transportation", items: [
+            {"title": "Support cases: Repco", "url": "", "desc": "Vault: Ansys Mechanical Support Cases", "children": [{"title": "Repco (folder)", "url": "https://vault.caditglobal.com/sharing/QW29c1Jrx"}, {"title": "2685 Repco", "url": "https://vault.caditglobal.com/sharing/P5EjOf8TS"}, {"title": "4327 Repco", "url": "https://vault.caditglobal.com/sharing/sdke11EkZ"}], "access": "internal"}
+          ] },
+          { name: "Chemical, Process & Mining", items: [
+            {"title": "Support cases: SCG, SCG Chem", "url": "", "desc": "Vault: Ansys Mechanical Support Cases", "children": [{"title": "SCG (folder)", "url": "https://vault.caditglobal.com/sharing/9yl5Z6GgQ"}, {"title": "928 SCG", "url": "https://vault.caditglobal.com/sharing/7Z3W2sjwC"}, {"title": "4139 SCG", "url": "https://vault.caditglobal.com/sharing/vsbbmOGoC"}, {"title": "5536 SCG Chem Ball", "url": "https://vault.caditglobal.com/sharing/IHkJg0gcl"}], "access": "internal"},
+            {"title": "Rocky Training Material", "url": "#", "desc": "Training_Tutorial (still in OneDrive)", "access": "external"}
+          ] },
+          { name: "Electronics & Semiconductor", items: [
+            {"title": "Support cases: STMicro, ST, Fabrinet, Power Integrations", "url": "", "desc": "Vault: Ansys Mechanical Support Cases", "children": [{"title": "459 STMicro", "url": "https://vault.caditglobal.com/sharing/PbWAx4j1Z"}, {"title": "699 ST", "url": "https://vault.caditglobal.com/sharing/rJq4srNWY"}, {"title": "5595 Fabrinet", "url": "https://vault.caditglobal.com/sharing/Jm0Xqzp8N"}, {"title": "778 Power Integrations", "url": "https://vault.caditglobal.com/sharing/ttO7I9QRb"}], "access": "internal"},
+            {"title": "Lumerical case: Rakesh Interconnect", "url": "https://vault.caditglobal.com/sharing/0uTCeJ5JP", "desc": "INTERCONNECT licence-error support (screenshots and a licence file).", "access": "internal"},
+            {"title": "Zemax case: Allen Optronics", "url": "https://vault.caditglobal.com/sharing/HH1J5x60Y", "access": "internal"},
+            {"title": "Consulting: Data centre (Shopee TUL, 2023)", "url": "#", "desc": "Vault: SS - Technical Activity › Consult › 2023_Datacenter_Shopee_TUL", "access": "internal"},
+            {"title": "Lumerical training", "url": "", "desc": "Vault: Training › Lumerical: FDTD, solvers, objects, materials, scripting, sweeps, far field, parallel computing, FE IDE, CHARGE, HEAT, DGTD, FEEM, INTERCONNECT, MODE, RCWA, STACK, LLM, PyLumerical MCP, course outlines", "children": [{"title": "01 FDTD introduction", "url": "https://vault.caditglobal.com/sharing/GAcTNCIgd"}, {"title": "02 FDTD solver details", "url": "https://vault.caditglobal.com/sharing/L8Qeq1J81"}, {"title": "Introduction to Ansys Lumerical FDTD", "url": "https://vault.caditglobal.com/sharing/01CJY2D9E"}, {"title": "FDTD materials", "url": "https://vault.caditglobal.com/sharing/bECC3XOZ8"}, {"title": "First FDTD simulation", "url": "https://vault.caditglobal.com/sharing/u5TJ6uwos", "desc": "Simulation file and movies"}, {"title": "03 Optical simulation objects", "url": "https://vault.caditglobal.com/sharing/kQAaIW96Z"}, {"title": "04 Optical material modeling", "url": "https://vault.caditglobal.com/sharing/RyS4VjRM7"}, {"title": "Introduction to Ansys Lumerical MODE (FDE, EME, varFDTD)", "url": "https://vault.caditglobal.com/sharing/LT6udTcd6"}, {"title": "Tapered waveguide MODE example", "url": "https://vault.caditglobal.com/sharing/tIXCJXzRU", "desc": "tapered_waveguide_mode.lms"}, {"title": "05 Scripting", "url": "https://vault.caditglobal.com/sharing/gFg34HRJp"}, {"title": "06 Sweeps, optimization and yield", "url": "https://vault.caditglobal.com/sharing/isFOf6QqT"}, {"title": "07 Far field projections", "url": "https://vault.caditglobal.com/sharing/pC5f4T67j"}, {"title": "08 Parallel computing", "url": "https://vault.caditglobal.com/sharing/xQgGC2s8d"}, {"title": "10 FE IDE introduction", "url": "https://vault.caditglobal.com/sharing/O0CnOfKkm"}, {"title": "11 CHARGE", "url": "https://vault.caditglobal.com/sharing/Xt3EyZGYX", "desc": "11 CHARGE, Introduction to Ansys Lumerical CHARGE, CHARGE materials"}, {"title": "12 HEAT", "url": "https://vault.caditglobal.com/sharing/X7cUyFPqG", "desc": "12 HEAT, Introduction to Ansys Lumerical HEAT, HEAT materials"}, {"title": "13 DGTD", "url": "https://vault.caditglobal.com/sharing/0ghVoUtNr", "desc": "13 DGTD, DGTD materials"}, {"title": "14 FEEM", "url": "https://vault.caditglobal.com/sharing/7z0pKhT0M", "desc": "14 FEEM, FEEM materials"}, {"title": "15-16 INTERCONNECT", "url": "https://vault.caditglobal.com/sharing/pkHNZ0Lfp", "desc": "15 INTERCONNECT, 16 Getting Started Examples, Introduction to Ansys Lumerical INTERCONNECT, INTERCONNECT materials"}, {"title": "Introduction to Ansys Lumerical RCWA", "url": "https://vault.caditglobal.com/sharing/cpM2g2L2y"}, {"title": "Introduction to Ansys Lumerical STACK", "url": "https://vault.caditglobal.com/sharing/kAYbi0Cb1"}, {"title": "Introduction to Ansys Lumerical Integration with LLM", "url": "https://vault.caditglobal.com/sharing/hBmmekJJp"}, {"title": "PyLumerical MCP setup guide", "url": "https://vault.caditglobal.com/sharing/mGSIsDCbv", "desc": "Setup guide and editable setup instructions"}, {"title": "Course outline: Lumerical Introduction (2 days, 2024)", "url": "https://vault.caditglobal.com/sharing/aIsjECPiH"}, {"title": "Course outline: Lumerical Introduction (3 days, 2025)", "url": "https://vault.caditglobal.com/sharing/CgUN92Bd1"}], "access": "external"},
+            {"title": "Icepak training", "url": "https://vault.caditglobal.com/sharing/i4FpapQWF", "desc": "Icepak intro, Icepak intro 2021, thermal management using Icepak", "access": "external"},
+            {"title": "AEDT Icepak Intro 2021 (student)", "url": "https://vault.caditglobal.com/sharing/4aXsYwBBu", "access": "external"},
+            {"title": "Charge Plus and EMC Plus training", "url": "https://vault.caditglobal.com/sharing/3MVnVpXSM", "desc": "2026 Charge Plus, EMC Plus & Charge Plus, EMC Plus Cable", "access": "external"},
+            {"title": "Mechanical AEDT training", "url": "https://vault.caditglobal.com/sharing/JEkNws5ia", "desc": "2021 Mech Intro", "access": "external"},
+            {"title": "Ansys Electronics Learning Resources & TMS", "url": "https://vault.caditglobal.com/sharing/YFqo312Qh", "access": "external"}
+          ] },
+          { name: "Energy & Power", items: [
+            {"title": "Digital Twin: battery system modeling (Twin Builder)", "url": "https://vault.caditglobal.com/sharing/XniWXBEZd", "access": "external"}
+          ] },
+          { name: "Industrial Equipment & Consumer Products", items: [
+            {"title": "Deform", "url": "https://vault.caditglobal.com/sharing/S4hCb1kxu", "desc": "SSMC, DEF_PURGE_LOG, SSMC3_2025.02.18, SSMC3_2025.MON", "access": "internal"},
+            {"title": "Deform SSMC", "url": "https://vault.caditglobal.com/sharing/7NpDabW1H", "desc": "Share to customer, SSMC5_Proj11-Machine_Press", "access": "internal"},
+            {"title": "Support case: 944 RTI Pressure", "url": "https://vault.caditglobal.com/sharing/UfJMa0Ann", "access": "internal"},
+            {"title": "Support case: 2750 PJ Parawood", "url": "https://vault.caditglobal.com/sharing/Fy6wFiG6n", "access": "internal"},
+            {"title": "Maxwell trainer material", "url": "https://vault.caditglobal.com/sharing/nMakKAsA1", "desc": "Trainer and instructor versions", "access": "internal"},
+            {"title": "Motor-CAD training", "url": "https://vault.caditglobal.com/sharing/39SnXSYyq", "desc": "2024 Introduction, Tutorial", "access": "external"},
+            {"title": "Maxwell training", "url": "", "desc": "Vault: LF › Maxwell", "children": [{"title": "Maxwell Introduction", "url": "https://vault.caditglobal.com/sharing/gKPErk0WW"}, {"title": "Maxwell Advanced", "url": "https://vault.caditglobal.com/sharing/XiZErNuI2"}, {"title": "Quick Start: Motor-CAD & Maxwell (2025)", "url": "https://vault.caditglobal.com/sharing/wII2VrSML"}], "access": "external"},
+            {"title": "Rotor Dynamics training", "url": "#", "desc": "Vault: Ansys Training Material › Rotor Dynamics (inside the Ansys Training Material folder)", "access": "external"},
+            {"title": "Structural Analysis Training (Day 1)", "url": "", "children": [{"title": "Structural Analysis Training (main folder)", "url": "https://vault.caditglobal.com/sharing/k5i1rvf9m", "desc": "Day 1"}, {"title": "Training Material - Ansys Mechanical (M01-M08)", "url": "https://vault.caditglobal.com/sharing/i4zK3U4tw", "desc": "Introduction, preprocessing and structural analysis, postprocessing, modal analysis, mesh control, harmonic, response spectrum, random vibration: lectures, workshops and input files"}, {"title": "Discovery M01 - Core Skills", "url": "https://vault.caditglobal.com/sharing/9I9R9Zr45"}, {"title": "Discovery M02 - Creating Geometry", "url": "https://vault.caditglobal.com/sharing/NXJZc56Xd"}, {"title": "Discovery M03 - Repairing Geometry", "url": "https://vault.caditglobal.com/sharing/gqtjV5TjJ"}, {"title": "Discovery M04 - FEA Modeling", "url": "https://vault.caditglobal.com/sharing/qssepVJ1b"}, {"title": "Discovery M05 - Discovery to Workbench", "url": "https://vault.caditglobal.com/sharing/M8yTcN1r0"}], "desc": "Ansys Mechanical (M01-M08) and Discovery geometry for FEA (M01-M05)", "access": "external"}
+          ] },
+          { name: "Marine & Offshore", items: [
+            {"title": "Customized training: Mooring + integrity structure analysis", "url": "https://vault.caditglobal.com/sharing/Ijt3P35po", "desc": "FPSO turret, Aqwa articulations, spar load mapping", "access": "internal"},
+            {"title": "Ansys AQWA training", "url": "https://vault.caditglobal.com/sharing/amW7OWqbx", "desc": "Hydrodynamic diffraction, hydrodynamic response, connections, load mapping, geometry cleanup", "access": "external"}
+          ] },
+          { name: "Oil & Gas", items: [
+            {"title": "Support cases: PTT", "url": "https://vault.caditglobal.com/sharing/q5tobBcz8", "desc": "4455 PTT, PTT closing torque", "access": "internal"},
+            {"title": "Consulting: Pressure vessel (PTTINI, 2025)", "url": "#", "desc": "Vault: SS - Technical Activity › Consult › 2025_pressure vessel_PTTINI", "access": "internal"},
+            {"title": "Customized training: Technip 2026", "url": "", "desc": "Vault: Customized training › Technip2026", "children": [{"title": "Technip 2026 (folder)", "url": "https://vault.caditglobal.com/sharing/Zlm52737r"}, {"title": "Transient and modal", "url": "https://vault.caditglobal.com/sharing/ikzrCK3o7"}, {"title": "Substructuring (CMS)", "url": "https://vault.caditglobal.com/sharing/uiVW49oX8"}, {"title": "Restart analysis", "url": "https://vault.caditglobal.com/sharing/cqvORBmoS"}, {"title": "Restart analysis add-on", "url": "https://vault.caditglobal.com/sharing/qPLikpsbF"}, {"title": "Submodeling", "url": "https://vault.caditglobal.com/sharing/TAEFAdzTk", "desc": "2D and 3D submodeling, input files, performing submodeling in Mechanical"}, {"title": "Bolt modeling (1D, 3D)", "url": "https://vault.caditglobal.com/sharing/svthbkoae", "desc": "Bolt tools, bolt add-on, WS3a bolt solved, input files"}, {"title": "Bolt tools & gaskets add-on", "url": "https://vault.caditglobal.com/sharing/Ku3NvKTuD"}, {"title": "Offshore hydrodynamics", "url": "https://vault.caditglobal.com/sharing/OZpK7SFEl", "desc": "Offshore files, input files"}, {"title": "Welding add-on", "url": "https://vault.caditglobal.com/sharing/e8PJkmYDD"}, {"title": "Contact stabilization and convergence tips", "url": "https://vault.caditglobal.com/sharing/gisk5en0k"}, {"title": "Mesh connections and mesh quality", "url": "https://vault.caditglobal.com/sharing/AYKurr2pa"}], "access": "internal"}
+          ] },
+          { name: "Academic & Research", items: [
+            {"title": "Support cases: NUS, SUT, SIIT, UP edu", "url": "", "desc": "Vault: Ansys Mechanical Support Cases", "children": [{"title": "4116 NUS", "url": "https://vault.caditglobal.com/sharing/CRgitWx9J"}, {"title": "12828360342 SUT", "url": "https://vault.caditglobal.com/sharing/PlQc0jR0Q"}, {"title": "1593 SIIT", "url": "https://vault.caditglobal.com/sharing/XK6PfNcHM"}, {"title": "LS vs Autodyn - UP edu", "url": "https://vault.caditglobal.com/sharing/Brih76Vkh"}], "access": "internal"},
+            {"title": "Lumerical cases: A-STAR, NTU, NUS", "url": "", "desc": "Vault: Optics & Photonics › Post-Sales › Lumerical Cases", "children": [{"title": "A-STAR Chen Nan", "url": "https://vault.caditglobal.com/sharing/Tsx8iy9df"}, {"title": "NTU Cloud Burst (Nguyen)", "url": "https://vault.caditglobal.com/sharing/bFMJAsqzk"}, {"title": "NUS Yun Da", "url": "https://vault.caditglobal.com/sharing/SIlkO9Uun"}], "access": "internal"},
+            {"title": "Zemax cases: A-STAR, SIMTech", "url": "", "desc": "Vault: Optics & Photonics › Post-Sales › Zemax Cases", "children": [{"title": "Dr Ray A-STAR", "url": "https://vault.caditglobal.com/sharing/3atWnXGqk"}, {"title": "Thaze SIMTech", "url": "https://vault.caditglobal.com/sharing/n8sRx3b2r"}, {"title": "Xinan A-STAR", "url": "https://vault.caditglobal.com/sharing/hurGhCuoa"}], "access": "internal"},
+            {"title": "Zemax OpticStudio installation guide (NTU IDMxS)", "url": "https://vault.caditglobal.com/sharing/OHNf8P61c", "access": "internal"},
+            {"title": "Customized training: Curtin University (fatigue)", "url": "https://vault.caditglobal.com/sharing/NBujhTdcY", "desc": "Stress-life, strain-life", "access": "internal"}
+          ] },
+          { name: "General (All Industries)", items: [
+            {"title": "Browse full Vault folders", "url": "", "desc": "Whole folders, for browsing everything at once. Single items are listed under their industry above.", "children": [{"title": "Ansys Mechanical Support Cases", "url": "https://vault.caditglobal.com/sharing/axuLXbfji"}, {"title": "Optics & Photonics › Post-Sales", "url": "https://vault.caditglobal.com/sharing/FfQjwhMdi"}, {"title": "Training (Ansys Training Library)", "url": "https://vault.caditglobal.com/sharing/XGCy12VND"}, {"title": "Training › LF (Low-Frequency Electronics)", "url": "https://vault.caditglobal.com/sharing/YtIQRfoKW"}, {"title": "Training › Customized training", "url": "https://vault.caditglobal.com/sharing/XPqUx3fzM"}, {"title": "Ansys Training Material", "url": "https://vault.caditglobal.com/sharing/kPm0ibh2K", "desc": "2020R1 Instructor Material Designer, Linear Dynamics, Discovery Workshop, Intro Mech, Intro SCDM FEA, Rotor Dynamics"}, {"title": "ALH Training Resource", "url": "https://vault.caditglobal.com/sharing/MyfXD2w3L", "desc": "Fluid, Maxwell - NVH, Structure"}, {"title": "SS - Technical Activity › Post-Sale", "url": "#", "desc": "Ansys and CAD-IT knowledge resources, CCM, CCS, CCT, Fundamental_Book, Genaral_Issue, hardware-recom"}], "access": "internal"},
+            {"title": "Ansys partner technical resources", "url": "", "desc": "Ansys partner SharePoint (partner login)", "children": [{"title": "Training resources", "url": "https://synopsyspartners.sharepoint.com/sites/cptt", "desc": "Ansys partner training site"}, {"title": "Technical Documentation and Reference Materials", "url": "https://synopsyspartners.sharepoint.com/sites/cptrc/_layouts/15/SeeAll.aspx?Page=%2Fsites%2Fcptrc%2FSitePages%2FHome.aspx&InstanceId=f078392e-7eed-43fc-93b2-92dda89bac3c"}, {"title": "Structures Ideas Portal", "url": "https://ansys-structures.ideas.aha.io/portal_session/new"}, {"title": "Electronic Ideas Portal", "url": "https://ansys-electronics.ideas.aha.io/portal_session/new"}, {"title": "Material Ideas Portal", "url": "https://ansys-materials.ideas.aha.io/portal_session/new"}, {"title": "AI Ideas Portal", "url": "https://ansys-simai.ideas.aha.io/portal_session/new"}, {"title": "Fluids Ideas Portal", "url": "https://ansys-fluids.ideas.aha.io/portal_session/new"}, {"title": "3D Ideas Portal", "url": "https://ansys-design.ideas.aha.io/portal_session/new"}], "access": "internal"},
+            {"title": "Customer cases: industry to confirm", "url": "", "desc": "Tell us each customer's industry and these move to their industry card", "children": [{"title": "1038 Mitsu", "url": "https://vault.caditglobal.com/sharing/SBeQxvoHc", "desc": "Assign material spreadsheet, error screenshot"}, {"title": "3876 Asahi", "url": "https://vault.caditglobal.com/sharing/6HSalFUJB", "desc": "Customer files, Model2 and middle_test1 Workbench models, notes"}, {"title": "4746 Asahi", "url": "https://vault.caditglobal.com/sharing/ZdF8FyBDe", "desc": "Folder is empty"}, {"title": "4170 PAPE", "url": "https://vault.caditglobal.com/sharing/oMyYIXi7M"}, {"title": "4174 PAPE", "url": "https://vault.caditglobal.com/sharing/QQUljjUSh", "desc": "Customer files, bolted connection"}, {"title": "4602 PIP", "url": "https://vault.caditglobal.com/sharing/Pjo0TDxip", "desc": "Inno-BLOCQ Workbench model"}, {"title": "Zemax case: Aalim ZPL Solves", "url": "https://vault.caditglobal.com/sharing/Cnbiz0szf"}, {"title": "Zemax case: Lay Boon POP", "url": "https://vault.caditglobal.com/sharing/QAxE9udBE"}, {"title": "Account Review meetings (TEB, 2023-2025)", "url": "#", "desc": "SS - Technical Activity › Account_Review"}, {"title": "2026_HL consulting project", "url": "#", "desc": "SS - Technical Activity › Consult › 2026_HL"}], "access": "internal"},
+            {"title": "Installation, onboarding and course catalogue", "url": "", "desc": "Installation and licensing guides, customer onboarding, course syllabus and exercises", "children": [{"title": "Installation and Licensing Guides (LIC-001 to LIC-017)", "url": "https://vault.caditglobal.com/sharing/j29VANWjJ", "desc": "Installation (Windows, Linux), License Manager, client licensing, firewall, RSM, Fluent jobs"}, {"title": "Ansys Lumerical Installation Guide", "url": "https://vault.caditglobal.com/sharing/hkoVCVYuW"}, {"title": "Ansys Zemax OpticStudio Pro Installation Guide (pdf)", "url": "https://vault.caditglobal.com/sharing/8lqdy45Ac"}, {"title": "CADIT Customer Onboarding - Technical Support Section (IDN)", "url": "https://vault.caditglobal.com/sharing/dWVIBWxOX"}, {"title": "Ansys Course Syllabus", "url": "https://vault.caditglobal.com/sharing/5nVVQhUY7", "desc": "Course syllabi for Fluent, Mechanical, Motor-CAD, optiSLang, Polyflow, SpaceClaim, Rocky and more; Training Catalogue 2023 (SG & MY)"}, {"title": "Ansys Customized Exercises", "url": "https://vault.caditglobal.com/sharing/7CtuxjXYy", "desc": "Sandwich panel, piezoelectric energy harvester, impact on composite, beams and shells"}], "access": "external"}
           ] }
         ] },
 
@@ -724,32 +1298,109 @@ const HUB = [
         ] },
 
       // ---------------- MARKETING ----------------
-      { id: "marketing", name: "Marketing", desc: "Marketing center, events, logos, campaign kits",
-        intro: "Explore Ansys channel marketing resources, provide feedback to the marketing team, and connect with the people behind channel marketing.",
+      // Structure: Presale / Postsale -> industry -> Internal / External. "#" = Vault link still to add.
+      { id: "marketing", name: "Marketing", desc: "Presale and postsale marketing material by industry",
+        intro: "Ansys channel marketing resources and CADIT marketing material, split into Presale and Postsale. Each industry is split into Internal (CADIT only) and External (can be shared with customers). Items marked \"link to add\" are waiting for their Vault link.",
         groups: [
-          { name: "Marketing", items: [
-                { title: "Channel Marketing Resource Center", url: "https://synopsyspartners.sharepoint.com/sites/ChannelMarketingResourceCenter", desc: "Scroll down to Meet The Faces Behind Channel Marketing"},
-                { title: "Events", url: "https://synopsyspartners.sharepoint.com/sites/ChannelMarketingResourceCenter/SitePages/Ansys-Live.aspx", desc: "Regional event calendars and event inquiry form" },
-                { title: "Ansys Logo & Icon Library", url: "https://synopsyspartners.sharepoint.com/sites/ChannelMarketingResourceCenter/SitePages/Ansys-Logo-+-Icon-Library.aspx" },
-                { title: "Partner Guidelines", url: "https://synopsyspartners.sharepoint.com/sites/ChannelMarketingResourceCenter/SitePages/Branding-Guidelines.aspx", desc: "MDF, branding, paid media" },     
-                  { title: "Feedback Form", url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Z87GNLgV_06A6VLai-iXBuI6Zbcc5W1OqS7kMnijdFNUREZQMjZQUkQ1SzJDUVM4VzhSVkVZVU5ZOS4u", desc: "Submit your feedback to Ansys Marketing" },
+          { name: "Aerospace & Defense", part: "Presale", items: [
+            {"title": "GTM: A&D and UAV Drone", "url": "#", "desc": "Vault: GTM: Industry-based › A&D and UAV Drone", "access": "external"},
+            {"title": "Simulation videos: aerospace & defense", "url": "#", "desc": "Vault: Ansys Simulation Video: aerospace animation, aircraft engine fan in nacelle, 6DOF simulation and flyout, store separation (2D, transonic aircraft), landing gear stress, rocket 2D, Boeing C-17, long rod arrow, blade off, asteroid", "access": "external"}
           ] },
-
-          // CADIT Vault
-          { name: "Marketing Content for Pre-sale", items: [
-            { title: "CAD-IT Overview", url: "https://vault.caditglobal.com/sharing/FNhZh1kux" },
-            { title: "GTM: Product-based", url: "https://vault.caditglobal.com/sharing/4qqOBLVp6", desc: "Ansys Discovery, Ansys Fluent, Ansys Polyflow, Ansys EnSight, Deform, Sherlock" },
-            { title: "GTM: Industry-based", url: "https://vault.caditglobal.com/sharing/XUh5IxirN", desc: "A&D and UAV Drone, Agriculture, Battery, Carbon-Capture, Chemical & Material Process Industry, Consumer Product, Energy, Healthcare_Biomed, HVAC & Construction, Marine, Mixing, Oil&Gas, Pharmaceutical_BioTech, Robot, Semiconductor, Sustainability, Turbomachinery, Water-sustainability" },
-            // Still in OneDrive: replace each "#" with the Vault link after upload
-            { title: "Rocky GTM (Product-based)", url: "", desc: "GTM material, hardware requirements and sale content site",
-              children: [
-                { title: "GTM material [External]", url: "#" },
-                { title: "Hardware Requirements", url: "#" },
-                { title: "Sale Content Site [Internal]", url: "#" }
-              ] },
-            { title: "Ansys Tutorial / Demo File", url: "#", desc: "Application_Case-DEMO" },
-            { title: "Ansys Simulation Video", url: "https://vault.caditglobal.com/sharing/SB68dBTbE", desc: "Ansys simulation animations: CFD (Fluent, CFX), DEM (Rocky, EDEM), structural, drop test, explicit, mixing, sloshing, sprays, combustion, fire and smoke, HVAC, turbomachinery, marine, aerospace, data centre cooling and more" },
-            { title: "Success Story", url: "https://vault.caditglobal.com/sharing/UUXGM0jS5", desc: "Folders: Ansys_ref, Case-study-Building, Example-CADIT, Mixing. Plus success stories, testimonials and case studies, e.g. PTT, PTTGC, SCG, Siam Daikin, Siam Kubota, Sammitr, UTAC, Western Digital, EGAT, Petronas, UBE, BW Offshore, TPE, KMITL, CU-ISE, Innova, Fire-smoke, Thermal Management, Process Industrial Equipment, Coal Combustion" }
+          { name: "Agriculture & Food", part: "Presale", items: [
+            {"title": "GTM: Agriculture", "url": "#", "desc": "Vault: GTM: Industry-based › Agriculture", "access": "external"},
+            {"title": "Simulation videos: food processing", "url": "#", "desc": "Vault: Ansys Simulation Video: pet food extrusion, pasta flow, coffee", "access": "external"}
+          ] },
+          { name: "Automotive & Transportation", part: "Presale", items: [
+            {"title": "Simulation videos: automotive", "url": "#", "desc": "Vault: Ansys Simulation Video: Honda F1 aero, car passing another car, IC 2-stroke, 2-stroke exhaust adaptor, motorbike windshield optimisation, gear sensor, HVAC door, GDI workshop temperature, fuel tank slosh", "access": "external"},
+            {"title": "Success story: Sammitr", "url": "#", "desc": "Vault: Success Story › Sammitr - Success Story single page.pdf", "access": "external"}
+          ] },
+          { name: "Chemical, Process & Mining", part: "Presale", items: [
+            {"title": "GTM: Chemical & Material Process Industry", "url": "#", "desc": "Vault: GTM: Industry-based", "access": "external"},
+            {"title": "GTM: Mixing", "url": "#", "desc": "Vault: GTM: Industry-based › Mixing", "access": "external"},
+            {"title": "Simulation videos: mixing, particles and sprays", "url": "#", "desc": "Vault: Ansys Simulation Video: mixing reactor PBM, stir tank, Fluent mixing contour, gas sparging stirred tank, vibromixer, concrete mixer, cyclone DPM, rotating drum, Rocky (dry, wet, heat conduction), EDEM, trommel, bucket drag, T-junction, chimney tray, air-blast atomizer, spray break-up, spray mesh adaption", "access": "external"},
+            {"title": "Success stories: process industry", "url": "#", "desc": "Vault: Success Story › Mixing folder, Case Studies Process Industrial Equipment (pdf, pptx), AAC8 Full Paper TPE Thailand, PTTGC.pdf", "access": "external"}
+          ] },
+          { name: "Construction, Buildings & HVAC", part: "Presale", items: [
+            {"title": "GTM: HVAC & Construction", "url": "#", "desc": "Vault: GTM: Industry-based", "access": "external"},
+            {"title": "Simulation videos: buildings, fire and smoke", "url": "#", "desc": "Vault: Ansys Simulation Video: smoke propagation, fire in Ansys UK atrium, Sheffield office atrium temperature, urban airflow, New York airflow, duct reverse flow, humidity condensation", "access": "external"},
+            {"title": "Success stories: buildings and ventilation", "url": "#", "desc": "Vault: Success Story › Case-study-Building, Mojet ventilation, Energy-Efficient Tunnel Ventilation, Fire-smoke.pptx, Siam Daikin single page", "access": "external"}
+          ] },
+          { name: "Electronics & Semiconductor", part: "Presale", items: [
+            {"title": "GTM: Semiconductor", "url": "#", "desc": "Vault: GTM: Industry-based", "access": "external"},
+            {"title": "Simulation videos: electronics", "url": "#", "desc": "Vault: Ansys Simulation Video: Icepak data centre, graphics card, laptop airflow, laptop drop test, keyboard, actuator magnetic flux, pulsing light bulb", "access": "external"},
+            {"title": "Success stories: electronics", "url": "#", "desc": "Vault: Success Story › Thermal Management case study, UTAC success story and poster, Western Digital", "access": "external"}
+          ] },
+          { name: "Energy & Power", part: "Presale", items: [
+            {"title": "GTM: Energy, Battery, Turbomachinery", "url": "#", "desc": "Vault: GTM: Industry-based › Energy, Battery, Turbomachinery", "access": "external"},
+            {"title": "Simulation videos: energy and turbomachinery", "url": "#", "desc": "Vault: Ansys Simulation Video: gas turbine combustors, CFX combustor, compressor 2D, turbomachinery training, rotor, fan booster, space heater", "access": "external"},
+            {"title": "Success stories: energy", "url": "#", "desc": "Vault: Success Story › Coal combustion furnace boiler, Biomass Boiler Retrofit, Compass Energy, EGAT", "access": "external"}
+          ] },
+          { name: "Healthcare, Pharma & Biotech", part: "Presale", items: [
+            {"title": "GTM: Healthcare_Biomed, Pharmaceutical_BioTech", "url": "#", "desc": "Vault: GTM: Industry-based", "access": "external"},
+            {"title": "Simulation videos: healthcare", "url": "#", "desc": "Vault: Ansys Simulation Video: aortic aneurysm streaklines, breathing", "access": "external"}
+          ] },
+          { name: "Industrial Equipment & Consumer Products", part: "Presale", items: [
+            {"title": "GTM: Consumer product, Robot", "url": "#", "desc": "Vault: GTM: Industry-based", "access": "external"},
+            {"title": "Simulation videos: consumer and industrial products", "url": "#", "desc": "Vault: Ansys Simulation Video: dishwasher, refrigerator manufacturing, thermoforming yogurt packaging, bottle blowing and glass bottle, injection molding, butterfly and check valves, loop and lobe pumps, twin screw compressor, water hammer, filter dust loading, golf ball and club, Speedo swimsuit, forging crank, green air machine", "access": "external"},
+            {"title": "Success story: Compart Precision", "url": "#", "desc": "Vault: Success Story › Compart_Precision.pdf. Industry to confirm.", "access": "external"}
+          ] },
+          { name: "Marine & Offshore", part: "Presale", items: [
+            {"title": "GTM: Marine", "url": "#", "desc": "Vault: GTM: Industry-based › Marine", "access": "external"},
+            {"title": "Simulation videos: marine", "url": "#", "desc": "Vault: Ansys Simulation Video: tanker at sea with high waves, lifeboat launching, free surface marine flow, hull, launch barge, waves", "access": "external"},
+            {"title": "Success stories: Bumi Armada, BW Offshore", "url": "#", "desc": "Vault: Success Story › BArmada150703.pdf, BW_Offshore.pdf", "access": "external"}
+          ] },
+          { name: "Oil & Gas", part: "Presale", items: [
+            {"title": "GTM: Oil & Gas", "url": "#", "desc": "Vault: GTM: Industry-based › Oil&Gas", "access": "external"},
+            {"title": "Simulation videos: oil & gas", "url": "#", "desc": "Vault: Ansys Simulation Video: LNG fire, LNG tank sloshing, slug flow in horizontal pipe, horizontal oil-air flow, offshore sea water lift pump", "access": "external"},
+            {"title": "Success story: Petronas pressure vessel", "url": "#", "desc": "Vault: Success Story › Petronas - ANSYS CFD on Pressure Vessel.pdf", "access": "external"}
+          ] },
+          { name: "Sustainability & Water", part: "Presale", items: [
+            {"title": "GTM: Carbon-Capture, Sustainability, Water-sustainability", "url": "#", "desc": "Vault: GTM: Industry-based", "access": "external"},
+            {"title": "Simulation videos: water", "url": "#", "desc": "Vault: Ansys Simulation Video: water spillway, tsunami, water jet", "access": "external"}
+          ] },
+          { name: "Academic & Research", part: "Presale", items: [
+            {"title": "Success story: AMI-KMITL", "url": "#", "desc": "Vault: Success Story › Success Story AMI-KMITL.pdf", "access": "external"}
+          ] },
+          { name: "General (All Industries)", part: "Presale", items: [
+            {"title": "Webinar template: CADIT Ansys Synopsys", "url": "#", "desc": "Vault: SS - Technical Activity › Event_Webrina › CADIT_templete_Ansys_Synopsys.pptx", "access": "internal"},
+            {"title": "Channel Marketing Resource Center", "url": "https://synopsyspartners.sharepoint.com/sites/ChannelMarketingResourceCenter", "desc": "Scroll down to Meet The Faces Behind Channel Marketing", "access": "internal"},
+            {"title": "Events", "url": "https://synopsyspartners.sharepoint.com/sites/ChannelMarketingResourceCenter/SitePages/Ansys-Live.aspx", "desc": "Regional event calendars and event inquiry form", "access": "internal"},
+            {"title": "Ansys Logo & Icon Library", "url": "https://synopsyspartners.sharepoint.com/sites/ChannelMarketingResourceCenter/SitePages/Ansys-Logo-+-Icon-Library.aspx", "desc": "Approved Ansys logos and icons", "access": "internal"},
+            {"title": "Partner Guidelines", "url": "https://synopsyspartners.sharepoint.com/sites/ChannelMarketingResourceCenter/SitePages/Branding-Guidelines.aspx", "desc": "MDF, branding, paid media", "access": "internal"},
+            {"title": "Feedback Form", "url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Z87GNLgV_06A6VLai-iXBuI6Zbcc5W1OqS7kMnijdFNUREZQMjZQUkQ1SzJDUVM4VzhSVkVZVU5ZOS4u", "desc": "Submit your feedback to Ansys Marketing", "access": "internal"},
+            {"title": "Rocky Sale Content Site", "url": "#", "desc": "Rocky GTM (still in OneDrive)", "access": "internal"},
+            {"title": "Ansys Tutorial / Demo File", "url": "#", "desc": "Application_Case-DEMO (still in OneDrive)", "access": "internal"},
+            {"title": "CAD-IT Overview", "url": "https://vault.caditglobal.com/sharing/FNhZh1kux", "desc": "CAD-IT and Ansys overview decks", "access": "external"},
+            {"title": "GTM: Product-based", "url": "https://vault.caditglobal.com/sharing/4qqOBLVp6", "desc": "Ansys Discovery, Fluent, Polyflow, EnSight, Deform, Sherlock", "access": "external"},
+            {"title": "GTM: Industry-based (full folder)", "url": "https://vault.caditglobal.com/sharing/XUh5IxirN", "desc": "18 industry folders. Each is listed under its industry.", "access": "external"},
+            {"title": "Ansys Simulation Video (full folder)", "url": "https://vault.caditglobal.com/sharing/SB68dBTbE", "desc": "Simulation animations. Grouped by industry below.", "access": "external"},
+            {"title": "Success Story (full folder)", "url": "https://vault.caditglobal.com/sharing/UUXGM0jS5", "desc": "Success stories, case studies and testimonials. Each is listed under its industry.", "access": "external"},
+            {"title": "Rocky GTM material", "url": "#", "desc": "Rocky GTM (still in OneDrive)", "access": "external"},
+            {"title": "Rocky hardware requirements", "url": "#", "desc": "Rocky GTM (still in OneDrive)", "access": "external"},
+            {"title": "Ansys references and CADIT examples", "url": "#", "desc": "Vault: Success Story › Ansys_ref, Example-CADIT, ANSYS Case Study.pptx, ansys-advantage-issue-1-2024.pdf", "access": "external"},
+            {"title": "Success stories: Equinox, FWC, TAGU", "url": "#", "desc": "Vault: Success Story. Industry to confirm.", "access": "external"},
+            {"title": "Simulation videos: general", "url": "#", "desc": "Vault: Ansys Simulation Video: ANSYS CFD promotional video, ansys.mpg, acfd-wb, Fluent application notes (an183b, an252c, an279a), crack, hourglass, misc clips", "access": "external"}
+          ] },
+          { name: "Aerospace & Defense", part: "Postsale", items: [
+            {"title": "Testimonials: CU-ISE Flying Wing, CU-ISE HAP", "url": "#", "desc": "Vault: Success Story", "access": "external"}
+          ] },
+          { name: "Agriculture & Food", part: "Postsale", items: [
+            {"title": "Testimonial: Siam Kubota", "url": "#", "desc": "Vault: Success Story › Testimonial_SiamKubota.pdf", "access": "external"}
+          ] },
+          { name: "Chemical, Process & Mining", part: "Postsale", items: [
+            {"title": "Testimonials: SCG, PTTGC, TPE, UBE", "url": "#", "desc": "Vault: Success Story › Testimonial SCG, Testimonial_PTTGC, Testimonial_TPE, Testimonial_UBE_Mechanical2013", "access": "external"}
+          ] },
+          { name: "Construction, Buildings & HVAC", part: "Postsale", items: [
+            {"title": "Testimonial: Siam Daikin", "url": "#", "desc": "Vault: Success Story › Testimonial_SiamDaikin.pdf", "access": "external"}
+          ] },
+          { name: "Electronics & Semiconductor", part: "Postsale", items: [
+            {"title": "Testimonial: Innova (HFSS)", "url": "#", "desc": "Vault: Success Story › Testimonial_Innova_HFSS2012.pdf", "access": "external"}
+          ] },
+          { name: "Oil & Gas", part: "Postsale", items: [
+            {"title": "Testimonials: PTT PLC (Fluent, EnSight, Mechanical)", "url": "#", "desc": "Vault: Success Story › Testimonial_PTT_PLC (5 files, pdf and ppt)", "access": "external"}
+          ] },
+          { name: "Academic & Research", part: "Postsale", items: [
+            {"title": "Testimonial: KU-RUTS2", "url": "#", "desc": "Vault: Success Story › Testimonial, KU-RUTS2.pdf", "access": "external"}
           ] }
         ] }
     ],
@@ -783,7 +1434,9 @@ const HUB = [
     notice: "CADIT has signed an agreement with Gamma Technologies and will start selling their products from 1 January 2027. More resources will be added here soon.",
     groups: [
       { name: "Gamma Technologies", items: [
-        { title: "Official Gamma Technologies website", url: "https://www.gtisoft.com/" }
+        { title: "Official Gamma Technologies website", url: "https://www.gtisoft.com/" },
+        { title: "GT Knowledge & Technical Resources", url: "https://www.gtisoft.com/resources/", desc: "GT technical resources, knowledge articles and documents" },
+        { title: "GT University (Training & Learning)", url: "https://university.gtisoft.com/pages/31/home", desc: "GT training and learning resources. Login required: a few colleagues have access now; others can request access as needed." }
       ] }
     ]
   },
@@ -896,8 +1549,12 @@ function itemHTML(it, open){
   return `<li>${linkHTML(it)}${desc}</li>`;
 }
 
-function groupHTML(g, items, open){
-  return `<section class="group"><h3>${esc(g.name)}</h3>${g.note ? `<p class="note">${esc(g.note)}</p>` : ""}<ul>${items.map(i => itemHTML(i, open)).join("")}</ul></section>`;
+function groupHTML(g, items, open, label){
+  const list = arr => arr.length ? `<ul>${arr.map(i => itemHTML(i, open)).join("")}</ul>` : "";
+  const plain = items.filter(i => !i.access);
+  const split = [["internal", "Internal"], ["external", "External"]]
+    .map(([a, name]) => { const arr = items.filter(i => i.access === a); return arr.length ? `<h4 class="acc acc-${a}">${name}</h4>${list(arr)}` : ""; }).join("");
+  return `<section class="group"><h3>${esc(label || g.name)}</h3>${g.note ? `<p class="note">${esc(g.note)}</p>` : ""}${list(plain)}${split}</section>`;
 }
 
 function cardHTML(it){
@@ -916,7 +1573,7 @@ function partnerGroups(p){
   const out = [];
   if (p.featured) out.push({ g: { name: p.featured.title, items: p.featured.items }, ctx: p.name });
   (p.groups || []).forEach(g => out.push({ g, ctx: p.name }));
-  (p.sections || []).forEach(s => s.groups.forEach(g => out.push({ g, ctx: p.name + " " + s.name })));
+  (p.sections || []).forEach(s => s.groups.forEach(g => out.push({ g, ctx: p.name + " " + s.name + " " + (g.part || ""), label: s.name + (g.part ? " › " + g.part : "") + " › " + g.name })));
   if (p.other) out.push({ g: { name: p.other.title, items: p.other.items }, ctx: p.name });
   return out;
 }
@@ -998,10 +1655,10 @@ function filterItems(items, q, ctx){
   items.forEach(it => {
     if (it.children && it.children.length) {
       // Heading name (or tab/group) matches: keep every sub-link. Otherwise keep only the sub-links that match.
-      if (matches(it.title + " " + ctx, q)) { out.push(it); return; }
-      const kids = it.children.filter(c => matches(c.title + " " + c.desc + " " + it.title + " " + ctx, q));
+      if (matches(it.title + " " + (it.access || "") + " " + ctx, q)) { out.push(it); return; }
+      const kids = it.children.filter(c => matches(c.title + " " + c.desc + " " + it.title + " " + (it.access || "") + " " + ctx, q));
       if (kids.length) out.push(Object.assign({}, it, { children: kids }));
-    } else if (matches(it.title + " " + (it.desc || "") + " " + ctx, q)) {
+    } else if (matches(it.title + " " + (it.desc || "") + " " + (it.access || "") + " " + ctx, q)) {
       out.push(it);
     }
   });
@@ -1011,11 +1668,18 @@ function countHits(items){ return items.reduce((n, i) => n + (i.children && i.ch
 
 // Ansys-style sections: chips, first section open by default, no repeated heading
 function sectionHTML(p){
-  const s = (p.sections || []).find(x => x.id === section) || p.sections[0];
+  const want = section === "technical" ? "presale-technical" : section;
+  const s = (p.sections || []).find(x => x.id === want) || p.sections[0];
   const title = p.sectionsTitle || "Explore";
   const chips = p.sections.map(x => `<button class="chip" data-sec="${esc(x.id)}" aria-pressed="${x.id === s.id}">${esc(x.name)}</button>`).join("");
   return `<h2 class="band">${esc(title)}</h2><div class="chips" role="group" aria-label="${esc(title)}">${chips}</div>`
-    + `<div class="secbody">${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ""}<div class="groups">${s.groups.map(g => groupHTML(g, g.items, false)).join("")}</div></div>`;
+    + `<div class="secbody">${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ""}${sectionGroupsHTML(s.groups)}</div>`;
+}
+function sectionGroupsHTML(gs){
+  const grid = arr => `<div class="groups">${arr.map(g => groupHTML(g, g.items, false)).join("")}</div>`;
+  const partNames = [...new Set(gs.map(g => g.part).filter(Boolean))];
+  if (!partNames.length) return grid(gs);
+  return partNames.map(pt => `<h3 class="part">${esc(pt)}</h3>${grid(gs.filter(g => g.part === pt))}`).join("");
 }
 
 function render(){
@@ -1040,7 +1704,7 @@ function render(){
     return;
   }
   HL = tokens(q).filter(w => w.length > 1);
-  const run = () => HUB.map(p => ({ p, hits: partnerGroups(p).map(x => ({ g: x.g, items: filterItems(x.g.items, q, x.ctx + " " + x.g.name) })).filter(x => x.items.length) })).filter(r => r.hits.length);
+  const run = () => HUB.map(p => ({ p, hits: partnerGroups(p).map(x => ({ g: x.g, label: x.label, items: filterItems(x.g.items, q, x.ctx + " " + x.g.name) })).filter(x => x.items.length) })).filter(r => r.hits.length);
   PHRASE = tokens(q).length > 1;
   let res = run();
   if (PHRASE && !res.length) { PHRASE = false; res = run(); }
@@ -1048,7 +1712,7 @@ function render(){
   let html = "", found = res.length, total = 0;
   res.forEach(({ p, hits }) => {
     total += hits.reduce((n, h) => n + countHits(h.items), 0);
-    html += `<h2 class="partner-label">${esc(p.name)}</h2><div class="groups">${hits.map(h => groupHTML(h.g, h.items, true)).join("")}</div>`;
+    html += `<h2 class="partner-label">${esc(p.name)}</h2><div class="groups">${hits.map(h => groupHTML(h.g, h.items, true, h.label)).join("")}</div>`;
   });
   const count = `<p class="result-count">${total} result${total === 1 ? "" : "s"} for "${esc(search.value.trim())}"</p>`;
   content.innerHTML = found ? count + html : `<p class="empty">No resources match "${esc(q)}". Try fewer or shorter words, or clear the search.</p>`;
